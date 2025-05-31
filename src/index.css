@@ -1,3 +1,5 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -96,6 +98,23 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-gradient-to-br from-sky-100 via-purple-50 to-pink-100 text-foreground min-h-screen;
+  }
+}
+
+@layer components {
+  .arabic-letter {
+    font-family: 'Amiri', 'Noto Sans Arabic', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .pokemon-card {
+    @apply bg-white rounded-3xl shadow-lg border-4 border-pokemon-yellow p-6 transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer;
+  }
+  
+  .lesson-button {
+    @apply bg-gradient-to-r from-pokemon-blue to-pokemon-purple text-white font-bold py-4 px-8 rounded-2xl text-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 active:scale-95;
   }
 }

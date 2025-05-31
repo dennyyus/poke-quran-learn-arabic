@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,16 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				// Child-friendly colors
+				pokemon: {
+					yellow: '#FFD700',
+					blue: '#3B82F6',
+					red: '#EF4444',
+					green: '#10B981',
+					purple: '#8B5CF6',
+					pink: '#EC4899',
+					orange: '#F97316'
 				}
 			},
 			borderRadius: {
@@ -84,11 +95,38 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'bounce-gentle': {
+					'0%, 100%': {
+						transform: 'translateY(-5px)',
+						animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)'
+					},
+					'50%': {
+						transform: 'translateY(0)',
+						animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)'
+					}
+				},
+				'wiggle': {
+					'0%, 100%': { transform: 'rotate(-3deg)' },
+					'50%': { transform: 'rotate(3deg)' }
+				},
+				'celebration': {
+					'0%': { transform: 'scale(1) rotate(0deg)' },
+					'25%': { transform: 'scale(1.2) rotate(-5deg)' },
+					'50%': { transform: 'scale(1.1) rotate(5deg)' },
+					'75%': { transform: 'scale(1.2) rotate(-5deg)' },
+					'100%': { transform: 'scale(1) rotate(0deg)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'bounce-gentle': 'bounce-gentle 1s infinite',
+				'wiggle': 'wiggle 1s ease-in-out infinite',
+				'celebration': 'celebration 0.6s ease-in-out'
+			},
+			fontFamily: {
+				arabic: ['Amiri', 'Noto Sans Arabic', 'serif'],
 			}
 		}
 	},
