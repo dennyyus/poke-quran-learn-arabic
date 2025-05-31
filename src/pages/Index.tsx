@@ -7,14 +7,14 @@ import { PokemonCard } from '@/components/PokemonCard';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { CompletionCelebration } from '@/components/CompletionCelebration';
 
-// Complete Arabic alphabet with Pokemon associations
+// Complete Arabic alphabet with Pokemon associations that match the letter sounds
 const arabicLessons = [
   { letter: 'ا', name: 'Alif', pokemonName: 'alakazam', sound: 'أ', examples: ['أحمد', 'أسد', 'أرز'] },
   { letter: 'ب', name: 'Ba', pokemonName: 'bulbasaur', sound: 'ب', examples: ['بطة', 'بيت', 'بحر'] },
   { letter: 'ت', name: 'Ta', pokemonName: 'totodile', sound: 'ت', examples: ['تفاح', 'تمر', 'ترتيب'] },
   { letter: 'ث', name: 'Tha', pokemonName: 'throh', sound: 'ث', examples: ['ثوب', 'ثلج', 'ثعلب'] },
   { letter: 'ج', name: 'Jim', pokemonName: 'jigglypuff', sound: 'ج', examples: ['جمل', 'جبل', 'جوز'] },
-  { letter: 'ح', name: 'Ha', pokemonName: 'haunter', sound: 'ح', examples: ['حصان', 'حليب', 'حديقة'] },
+  { letter: 'ح', name: 'Ha', pokemonName: 'hitmonlee', sound: 'ح', examples: ['حصان', 'حليب', 'حديقة'] },
   { letter: 'خ', name: 'Kha', pokemonName: 'krabby', sound: 'خ', examples: ['خروف', 'خبز', 'خضار'] },
   { letter: 'د', name: 'Dal', pokemonName: 'diglett', sound: 'د', examples: ['دجاج', 'دب', 'دولاب'] },
   { letter: 'ذ', name: 'Dhal', pokemonName: 'drowzee', sound: 'ذ', examples: ['ذئب', 'ذهب', 'ذرة'] },
@@ -32,7 +32,7 @@ const arabicLessons = [
   { letter: 'ق', name: 'Qaf', pokemonName: 'quagsire', sound: 'ق', examples: ['قطة', 'قلم', 'قمر'] },
   { letter: 'ك', name: 'Kaf', pokemonName: 'kadabra', sound: 'ك', examples: ['كتاب', 'كلب', 'كرة'] },
   { letter: 'ل', name: 'Lam', pokemonName: 'lapras', sound: 'ل', examples: ['ليمون', 'لعبة', 'لحم'] },
-  { letter: 'م', name: 'Mim', pokemonName: 'mewtwo', sound: 'م', examples: ['ماء', 'موز', 'مفتاح'] },
+  { letter: 'م', name: 'Mim', pokemonName: 'machamp', sound: 'م', examples: ['ماء', 'موز', 'مفتاح'] },
   { letter: 'ن', name: 'Nun', pokemonName: 'noctowl', sound: 'ن', examples: ['نار', 'نجمة', 'نمل'] },
   { letter: 'ه', name: 'Ha', pokemonName: 'hitmonchan', sound: 'ه', examples: ['هدية', 'هواء', 'هاتف'] },
   { letter: 'و', name: 'Waw', pokemonName: 'wartortle', sound: 'و', examples: ['ورد', 'ولد', 'وجه'] },

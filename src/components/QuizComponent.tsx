@@ -27,8 +27,41 @@ const distractorLetters = [
 // Harakat (diacritics)
 const harakat = ['َ', 'ِ', 'ُ']; // fathah, kasrah, dhammah
 
-// Different Pokemon for each question
-const quizPokemon = ['pikachu', 'charizard', 'blastoise', 'venusaur', 'jigglypuff', 'psyduck'];
+// Pokemon that start with the same letter as the lesson - phonetically matched
+const getPokemonForLetter = (letter: string) => {
+  const pokemonByLetter: { [key: string]: string[] } = {
+    'ا': ['alakazam', 'arbok', 'abra', 'aerodactyl'],
+    'ب': ['bulbasaur', 'butterfree', 'blastoise', 'bellsprout'],
+    'ت': ['totodile', 'tauros', 'tentacool', 'tangela'],
+    'ث': ['throh'],
+    'ج': ['jigglypuff', 'jolteon', 'jumpluff'],
+    'ح': ['hitmonlee', 'hitmonchan', 'horsea', 'houndoom'],
+    'خ': ['krabby', 'kadabra', 'kingler'],
+    'د': ['diglett', 'dugtrio', 'ditto', 'dragonite'],
+    'ذ': ['drowzee'],
+    'ر': ['rapidash', 'raichu', 'rhyhorn'],
+    'ز': ['zubat', 'zapdos'],
+    'س': ['squirtle', 'snorlax', 'staryu', 'sandslash'],
+    'ش': ['snorlax', 'shellder', 'slowpoke'],
+    'ص': ['sandslash', 'staryu', 'slowbro'],
+    'ض': ['crobat'],
+    'ط': ['tauros', 'tentacool', 'tangela'],
+    'ظ': ['zapdos'],
+    'ع': ['eevee'],
+    'غ': ['gastly', 'gengar', 'geodude'],
+    'ف': ['fearow'],
+    'ق': ['quagsire'],
+    'ك': ['kadabra', 'krabby', 'kingler'],
+    'ل': ['lapras'],
+    'م': ['machamp', 'magikarp', 'mewtwo', 'moltres'],
+    'ن': ['noctowl'],
+    'ه': ['hitmonlee', 'hitmonchan', 'horsea'],
+    'و': ['wartortle'],
+    'ي': ['yanma']
+  };
+  
+  return pokemonByLetter[letter] || ['pikachu'];
+};
 
 export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -37,11 +70,14 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   const [showResult, setShowResult] = useState(false);
   const [quizComplete, setQuizComplete] = useState(false);
 
-  // Quiz questions with different Pokemon and harakat
+  // Get Pokemon that start with the same letter as the lesson
+  const matchingPokemon = getPokemonForLetter(lesson.letter);
+
+  // Quiz questions with different Pokemon that match the letter phonetically
   const questions = [
     {
-      question: `Which letter does this Pokemon start with?`,
-      pokemonName: quizPokemon[0],
+      question: `What is the first letter of this Pokemon?`,
+      pokemonName: matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
@@ -49,8 +85,8 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
       ].sort(() => Math.random() - 0.5)
     },
     {
-      question: `What is the first letter of this Pokemon?`,
-      pokemonName: quizPokemon[1],
+      question: `Which letter does this Pokemon start with?`,
+      pokemonName: matchingPokemon[1] || matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
@@ -59,7 +95,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     },
     {
       question: `Find the first letter with harakat`,
-      pokemonName: quizPokemon[2],
+      pokemonName: matchingPokemon[2] || matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter + harakat[Math.floor(Math.random() * harakat.length)],
       options: [
         lesson.letter + harakat[0],
@@ -193,16 +229,6 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
           </div>
         </div>
 
-        {/* Progress Bar */}
-        <div className="mb-6 md:mb-8">
-          <div className="bg-gray-200 rounded-full h-3 md:h-4">
-            <div 
-              className="bg-pokemon-blue h-3 md:h-4 rounded-full transition-all duration-500"
-              style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
-            ></div>
-          </div>
-        </div>
-
         {/* Question with Pokemon */}
         <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8">
           <div className="text-center">
@@ -250,13 +276,20 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
           })}
         </div>
 
-        {/* Result Message */}
+        {/* Result Message with white background */}
         {showResult && (
           <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <div className={`text-4xl md:text-6xl animate-celebration ${
-              (selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? 'text-green-500' : 'text-red-500'
+            <div className={`bg-white p-6 md:p-8 rounded-3xl shadow-2xl border-4 animate-celebration ${
+              (selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) 
+                ? 'border-green-500 text-green-600' 
+                : 'border-red-500 text-red-600'
             }`}>
-              {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? '🎉 Correct!' : '💪 Try again!'}
+              <div className="text-4xl md:text-6xl text-center mb-2">
+                {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? '🎉' : '💪'}
+              </div>
+              <div className="text-2xl md:text-3xl font-bold text-center">
+                {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? 'Correct!' : 'Try again!'}
+              </div>
             </div>
           </div>
         )}
