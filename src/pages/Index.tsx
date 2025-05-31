@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -54,16 +53,7 @@ const Index = () => {
   };
 
   const handleLessonComplete = () => {
-    setShowCelebration(true);
-    setTimeout(() => {
-      setShowCelebration(false);
-      if (currentLessonIndex + 1 < arabicLessons.length) {
-        setCurrentLessonIndex(currentLessonIndex + 1);
-        setCurrentScreen('lesson');
-      } else {
-        setCurrentScreen('celebration');
-      }
-    }, 3000);
+    setCurrentScreen('lessons');
   };
 
   const handleBackToLessons = () => {
@@ -91,15 +81,6 @@ const Index = () => {
           onComplete={handleLessonComplete}
           onBack={handleBackToLessons}
         />
-        {showCelebration && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-3xl p-6 md:p-8 text-center animate-celebration">
-              <div className="text-5xl md:text-6xl mb-4">🎉</div>
-              <h2 className="text-3xl md:text-4xl font-bold text-pokemon-yellow mb-2">Excellent!</h2>
-              <p className="text-xl md:text-2xl text-pokemon-blue">Great job!</p>
-            </div>
-          </div>
-        )}
       </div>
     );
   }

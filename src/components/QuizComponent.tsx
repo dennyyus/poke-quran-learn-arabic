@@ -136,26 +136,31 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     setQuizComplete(false);
   };
 
+  const handleContinue = () => {
+    // This should trigger the onComplete callback which will handle navigation
+    onComplete();
+  };
+
   if (quizComplete) {
     const percentage = (score / questions.length) * 100;
     const passed = percentage >= 66;
 
     return (
       <div className="min-h-screen p-4 flex items-center justify-center">
-        <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center">
+        <Card className="bg-white border-4 border-blue-500 rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center">
           <div className="text-6xl md:text-8xl mb-6">
             {passed ? '🎉' : '💪'}
           </div>
           
-          <h2 className="text-3xl md:text-4xl font-bold text-pokemon-blue mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-blue-600 mb-4">
             {passed ? 'Excellent!' : 'Good try!'}
           </h2>
           
-          <div className="text-5xl md:text-6xl font-bold text-pokemon-green mb-4">
+          <div className="text-5xl md:text-6xl font-bold text-green-600 mb-4">
             {score}/{questions.length}
           </div>
           
-          <p className="text-lg md:text-xl text-pokemon-purple mb-6">
+          <p className="text-lg md:text-xl text-purple-600 mb-6">
             {passed 
               ? 'You mastered the letter!'
               : 'Keep practicing!'
@@ -165,13 +170,13 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
           <div className="bg-yellow-100 p-4 md:p-6 rounded-2xl mb-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div>
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-2">Letter</h3>
-                <div className="arabic-letter text-pokemon-blue">
+                <h3 className="text-xl md:text-2xl font-bold text-orange-600 mb-2">Letter</h3>
+                <div className="text-6xl md:text-8xl font-bold text-blue-600 font-arabic">
                   {lesson.letter}
                 </div>
               </div>
               <div>
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-2">Pokemon</h3>
+                <h3 className="text-xl md:text-2xl font-bold text-orange-600 mb-2">Pokemon</h3>
                 <PokemonCard pokemonName={lesson.pokemonName} isPreview={true} />
               </div>
             </div>
@@ -181,15 +186,15 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             {!passed && (
               <Button
                 onClick={handleQuizRestart}
-                className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-2xl"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-2xl"
               >
                 Try Again 🔄
               </Button>
             )}
             
             <Button
-              onClick={onComplete}
-              className="bg-pokemon-green hover:bg-green-600 text-white font-bold py-3 px-6 rounded-2xl"
+              onClick={handleContinue}
+              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-2xl"
             >
               {passed ? 'Continue' : 'Continue Anyway'} ✨
             </Button>
