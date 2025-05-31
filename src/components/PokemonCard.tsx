@@ -61,8 +61,8 @@ export const PokemonCard = ({
   }, [pokemonName]);
 
   const cardClasses = `
-    ${isPreview ? 'p-4' : 'p-6'} 
-    bg-white rounded-2xl shadow-lg border-2 transition-all duration-300
+    ${isPreview ? 'p-3 md:p-4' : 'p-4 md:p-6'} 
+    bg-white rounded-2xl shadow-lg border-2 transition-all duration-300 relative
     ${onClick ? 'cursor-pointer hover:shadow-xl hover:scale-105' : ''}
     ${showResult && isCorrectAnswer ? 'border-green-500 bg-green-50' : ''}
     ${showResult && !isCorrectAnswer ? 'border-red-500 bg-red-50' : ''}
@@ -73,7 +73,7 @@ export const PokemonCard = ({
     return (
       <Card className={cardClasses} onClick={onClick}>
         <div className="text-center">
-          <div className="w-32 h-32 mx-auto bg-gray-200 rounded-lg animate-pulse mb-4"></div>
+          <div className={`${isPreview ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-32 md:h-32'} mx-auto bg-gray-200 rounded-lg animate-pulse mb-4`}></div>
           <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
         </div>
       </Card>
@@ -84,8 +84,8 @@ export const PokemonCard = ({
     return (
       <Card className={cardClasses} onClick={onClick}>
         <div className="text-center p-4">
-          <div className="text-6xl mb-4">❓</div>
-          <p className="text-pokemon-purple">Pokemon not found</p>
+          <div className="text-4xl md:text-6xl mb-4">❓</div>
+          <p className="text-pokemon-purple text-sm md:text-base">Pokemon not found</p>
         </div>
       </Card>
     );
@@ -96,15 +96,15 @@ export const PokemonCard = ({
   return (
     <Card className={cardClasses} onClick={onClick}>
       <div className="text-center">
-        {/* Result indicator */}
+        {/* Result indicator - positioned lower and smaller */}
         {showResult && (
-          <div className={`text-4xl mb-2 ${isCorrectAnswer ? 'text-green-500' : 'text-red-500'}`}>
+          <div className={`absolute top-1 right-1 text-2xl md:text-3xl ${isCorrectAnswer ? 'text-green-500' : 'text-red-500'}`}>
             {isCorrectAnswer ? '✅' : '❌'}
           </div>
         )}
         
         {/* Pokemon Image */}
-        <div className={`${isPreview ? 'w-24 h-24' : 'w-32 h-32'} mx-auto mb-4 relative`}>
+        <div className={`${isPreview ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-32 md:h-32'} mx-auto mb-2 md:mb-4 relative`}>
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -114,18 +114,18 @@ export const PokemonCard = ({
             />
           ) : (
             <div className="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center">
-              <span className="text-4xl">🔄</span>
+              <span className="text-2xl md:text-4xl">🔄</span>
             </div>
           )}
         </div>
         
         {/* Pokemon Name */}
-        <h3 className={`font-bold text-pokemon-blue capitalize ${isPreview ? 'text-lg' : 'text-xl'}`}>
+        <h3 className={`font-bold text-pokemon-blue capitalize ${isPreview ? 'text-sm md:text-lg' : 'text-base md:text-xl'}`}>
           {pokemon.name}
         </h3>
         
         {/* Pokemon ID */}
-        <p className={`text-pokemon-purple ${isPreview ? 'text-sm' : 'text-base'}`}>
+        <p className={`text-pokemon-purple ${isPreview ? 'text-xs md:text-sm' : 'text-sm md:text-base'}`}>
           #{pokemon.id.toString().padStart(3, '0')}
         </p>
       </div>

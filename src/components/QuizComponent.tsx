@@ -18,13 +18,6 @@ interface QuizComponentProps {
   onBack: () => void;
 }
 
-// Other Pokemon for wrong answers
-const distractorPokemon = [
-  'pikachu', 'charizard', 'blastoise', 'venusaur', 'gengar', 'machamp',
-  'alakazam', 'golem', 'rapidash', 'magneton', 'farfetchd', 'doduo',
-  'seel', 'grimer', 'shellder', 'gastly', 'onix', 'drowzee'
-];
-
 // Other Arabic letters for wrong answers
 const distractorLetters = [
   'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'
@@ -37,12 +30,10 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   const [showResult, setShowResult] = useState(false);
   const [quizComplete, setQuizComplete] = useState(false);
 
-  // Quiz questions
+  // Quiz questions - all showing Pokemon and asking for the letter
   const questions = [
     {
-      type: 'pokemon-to-letter',
-      question: `Which letter does ${lesson.pokemonName} start with?`,
-      questionArabic: `بأي حرف يبدأ اسم ${lesson.pokemonName}؟`,
+      question: `Which letter does this Pokemon start with?`,
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
@@ -50,19 +41,15 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
       ].sort(() => Math.random() - 0.5)
     },
     {
-      type: 'letter-to-pokemon',
-      question: `Which Pokemon starts with the letter ${lesson.letter}?`,
-      questionArabic: `أي بوكيمون يبدأ بالحرف ${lesson.letter}؟`,
-      correctAnswer: lesson.pokemonName,
+      question: `What is the first letter of this Pokemon?`,
+      correctAnswer: lesson.letter,
       options: [
-        lesson.pokemonName,
-        ...distractorPokemon.filter(p => p !== lesson.pokemonName).slice(0, 3)
+        lesson.letter,
+        ...distractorLetters.filter(l => l !== lesson.letter).slice(0, 3)
       ].sort(() => Math.random() - 0.5)
     },
     {
-      type: 'find-letter',
-      question: `Find the letter ${lesson.letter}`,
-      questionArabic: `ابحث عن الحرف ${lesson.letter}`,
+      question: `Find the first letter of this Pokemon`,
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
@@ -107,37 +94,37 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
 
     return (
       <div className="min-h-screen p-4 flex items-center justify-center">
-        <Card className="pokemon-card max-w-2xl w-full p-8 text-center">
-          <div className="text-8xl mb-6">
+        <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center">
+          <div className="text-6xl md:text-8xl mb-6">
             {passed ? '🎉' : '💪'}
           </div>
           
-          <h2 className="text-4xl font-bold text-pokemon-blue mb-4">
-            {passed ? 'أحسنت! Excellent!' : 'جيد! Good try!'}
+          <h2 className="text-3xl md:text-4xl font-bold text-pokemon-blue mb-4">
+            {passed ? 'Excellent!' : 'Good try!'}
           </h2>
           
-          <div className="text-6xl font-bold text-pokemon-green mb-4">
+          <div className="text-5xl md:text-6xl font-bold text-pokemon-green mb-4">
             {score}/{questions.length}
           </div>
           
-          <p className="text-xl text-pokemon-purple mb-6">
+          <p className="text-lg md:text-xl text-pokemon-purple mb-6">
             {passed 
-              ? 'You mastered the letter! / أتقنت الحرف!'
-              : 'Keep practicing! / استمر في التدريب!'
+              ? 'You mastered the letter!'
+              : 'Keep practicing!'
             }
           </p>
 
           {/* Letter and Pokemon Review */}
-          <div className="bg-gradient-to-r from-yellow-100 to-orange-100 p-6 rounded-2xl mb-6">
+          <div className="bg-yellow-100 p-4 md:p-6 rounded-2xl mb-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div>
-                <h3 className="text-2xl font-bold text-pokemon-orange mb-2">Letter / الحرف</h3>
+                <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-2">Letter</h3>
                 <div className="arabic-letter text-pokemon-blue">
                   {lesson.letter}
                 </div>
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-pokemon-orange mb-2">Pokemon / البوكيمون</h3>
+                <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-2">Pokemon</h3>
                 <PokemonCard pokemonName={lesson.pokemonName} isPreview={true} />
               </div>
             </div>
@@ -147,17 +134,17 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             {!passed && (
               <Button
                 onClick={handleQuizRestart}
-                className="lesson-button"
+                className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-2xl"
               >
-                Try Again / حاول مرة أخرى 🔄
+                Try Again 🔄
               </Button>
             )}
             
             <Button
               onClick={onComplete}
-              className="lesson-button bg-gradient-to-r from-green-500 to-green-600"
+              className="bg-pokemon-green hover:bg-green-600 text-white font-bold py-3 px-6 rounded-2xl"
             >
-              {passed ? 'Continue / متابعة' : 'Continue Anyway / متابعة على أي حال'} ✨
+              {passed ? 'Continue' : 'Continue Anyway'} ✨
             </Button>
           </div>
         </Card>
@@ -169,100 +156,85 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     <div className="min-h-screen p-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4 md:mb-6">
           <Button
             onClick={onBack}
             variant="outline"
-            className="flex items-center gap-2 text-lg p-4 rounded-2xl"
+            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl"
           >
-            <ArrowLeft className="w-6 h-6" />
-            Back / رجوع
+            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            Back
           </Button>
           
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-pokemon-blue">
-              Quiz Time! / وقت الاختبار!
+            <h1 className="text-2xl md:text-3xl font-bold text-pokemon-blue">
+              Quiz Time!
             </h1>
-            <p className="text-lg text-pokemon-purple">
+            <p className="text-base md:text-lg text-pokemon-purple">
               Question {currentQuestion + 1} of {questions.length}
             </p>
           </div>
           
           <div className="text-right">
-            <div className="text-2xl font-bold text-pokemon-green">
-              Score: {score}/{questions.length}
+            <div className="text-xl md:text-2xl font-bold text-pokemon-green">
+              {score}/{questions.length}
             </div>
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="mb-8">
-          <div className="bg-gray-200 rounded-full h-4">
+        <div className="mb-6 md:mb-8">
+          <div className="bg-gray-200 rounded-full h-3 md:h-4">
             <div 
-              className="bg-gradient-to-r from-pokemon-blue to-pokemon-purple h-4 rounded-full transition-all duration-500"
+              className="bg-pokemon-blue h-3 md:h-4 rounded-full transition-all duration-500"
               style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
             ></div>
           </div>
         </div>
 
-        {/* Question */}
-        <Card className="pokemon-card p-8 mb-8">
+        {/* Question with Pokemon */}
+        <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-pokemon-blue mb-2">
+            <h2 className="text-2xl md:text-3xl font-bold text-pokemon-blue mb-4 md:mb-6">
               {currentQ.question}
             </h2>
-            <p className="text-2xl text-pokemon-purple mb-6 font-arabic">
-              {currentQ.questionArabic}
-            </p>
 
-            {/* Show Pokemon for letter-to-pokemon questions */}
-            {currentQ.type === 'letter-to-pokemon' && (
-              <div className="mb-6">
-                <div className="arabic-letter text-pokemon-blue bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-3xl p-6 inline-block border-4 border-pokemon-yellow">
-                  {lesson.letter}
-                </div>
-              </div>
-            )}
+            {/* Always show Pokemon */}
+            <div className="mb-6 md:mb-8">
+              <PokemonCard pokemonName={lesson.pokemonName} />
+            </div>
           </div>
         </Card>
 
         {/* Answer Options */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {currentQ.options.map((option, index) => {
             const isSelected = selectedAnswer === option;
             const isCorrect = option === currentQ.correctAnswer;
             
             return (
               <div key={index} className="relative">
-                {currentQ.type === 'letter-to-pokemon' ? (
-                  <PokemonCard
-                    pokemonName={option}
-                    onClick={() => !showResult && handleAnswerSelect(option)}
-                    isCorrectAnswer={isCorrect}
-                    showResult={showResult && isSelected}
-                  />
-                ) : (
-                  <Card
-                    className={`p-6 text-center cursor-pointer transition-all duration-300 border-4 ${
-                      showResult && isSelected
-                        ? isCorrect 
-                          ? 'border-green-500 bg-green-50' 
-                          : 'border-red-500 bg-red-50'
-                        : 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-lg hover:scale-105'
-                    }`}
-                    onClick={() => !showResult && handleAnswerSelect(option)}
-                  >
-                    {showResult && isSelected && (
-                      <div className={`text-4xl mb-2 ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
-                        {isCorrect ? '✅' : '❌'}
-                      </div>
-                    )}
-                    
-                    <div className="arabic-letter text-pokemon-blue">
-                      {option}
+                <Card
+                  className={`p-4 md:p-6 text-center cursor-pointer transition-all duration-300 border-4 relative ${
+                    showResult && isSelected
+                      ? isCorrect 
+                        ? 'border-green-500 bg-green-50' 
+                        : 'border-red-500 bg-red-50'
+                      : 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-lg hover:scale-105'
+                  }`}
+                  onClick={() => !showResult && handleAnswerSelect(option)}
+                >
+                  {/* Moved checkmark lower and made it smaller */}
+                  {showResult && isSelected && (
+                    <div className={`absolute top-1 right-1 text-2xl md:text-3xl ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
+                      {isCorrect ? '✅' : '❌'}
                     </div>
-                  </Card>
-                )}
+                  )}
+                  
+                  <div className="arabic-letter text-pokemon-blue text-4xl md:text-5xl">
+                    {option}
+                  </div>
+                </Card>
               </div>
             );
           })}
@@ -271,10 +243,10 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
         {/* Result Message */}
         {showResult && (
           <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <div className={`text-6xl animate-celebration ${
+            <div className={`text-4xl md:text-6xl animate-celebration ${
               selectedAnswer === currentQ.correctAnswer ? 'text-green-500' : 'text-red-500'
             }`}>
-              {selectedAnswer === currentQ.correctAnswer ? '🎉 صحيح!' : '💪 حاول مرة أخرى!'}
+              {selectedAnswer === currentQ.correctAnswer ? '🎉 Correct!' : '💪 Try again!'}
             </div>
           </div>
         )}

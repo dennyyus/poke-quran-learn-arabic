@@ -9,57 +9,54 @@ interface WelcomeScreenProps {
 export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="max-w-2xl mx-auto p-8 text-center bg-white bg-opacity-90 rounded-3xl shadow-2xl">
+      <Card className="max-w-2xl mx-auto p-6 md:p-8 text-center bg-white bg-opacity-90 rounded-3xl shadow-2xl">
         {/* App Logo/Title */}
-        <div className="mb-8">
-          <div className="text-8xl mb-4 animate-bounce-gentle">📖</div>
-          <h1 className="text-6xl font-bold text-pokemon-blue mb-4">
-            بوكيمون العربية
-          </h1>
-          <h2 className="text-4xl font-bold text-pokemon-purple mb-2">
+        <div className="mb-6 md:mb-8">
+          <div className="text-6xl md:text-8xl mb-4 animate-bounce-gentle">📖</div>
+          <h1 className="text-4xl md:text-6xl font-bold text-pokemon-blue mb-4">
             Pokemon Arabic
-          </h2>
-          <p className="text-xl text-pokemon-blue">
-            Learn Arabic letters with your favorite Pokemon!
+          </h1>
+          <p className="text-lg md:text-xl text-pokemon-blue">
+            Learn Arabic letters with Pokemon!
           </p>
         </div>
 
         {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-gradient-to-br from-pokemon-yellow to-pokemon-orange p-4 rounded-2xl">
-            <div className="text-4xl mb-2">🔤</div>
-            <h3 className="font-bold text-white">Letters</h3>
-            <p className="text-sm text-white">Learn Arabic letters</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
+          <div className="bg-pokemon-yellow p-4 rounded-2xl">
+            <div className="text-3xl md:text-4xl mb-2">🔤</div>
+            <h3 className="font-bold text-white text-sm md:text-base">Letters</h3>
+            <p className="text-xs md:text-sm text-white">Learn Arabic letters</p>
           </div>
           
-          <div className="bg-gradient-to-br from-pokemon-blue to-pokemon-purple p-4 rounded-2xl">
-            <div className="text-4xl mb-2">🎮</div>
-            <h3 className="font-bold text-white">Games</h3>
-            <p className="text-sm text-white">Fun interactive quizzes</p>
+          <div className="bg-pokemon-blue p-4 rounded-2xl">
+            <div className="text-3xl md:text-4xl mb-2">🎮</div>
+            <h3 className="font-bold text-white text-sm md:text-base">Games</h3>
+            <p className="text-xs md:text-sm text-white">Fun interactive quizzes</p>
           </div>
           
-          <div className="bg-gradient-to-br from-pokemon-green to-pokemon-blue p-4 rounded-2xl">
-            <div className="text-4xl mb-2">🏆</div>
-            <h3 className="font-bold text-white">Progress</h3>
-            <p className="text-sm text-white">Track your learning</p>
+          <div className="bg-pokemon-green p-4 rounded-2xl">
+            <div className="text-3xl md:text-4xl mb-2">🏆</div>
+            <h3 className="font-bold text-white text-sm md:text-base">Progress</h3>
+            <p className="text-xs md:text-sm text-white">Track your learning</p>
           </div>
         </div>
 
         {/* Instructions for kids */}
-        <div className="bg-gradient-to-r from-pink-100 to-purple-100 p-6 rounded-2xl mb-8">
-          <h3 className="text-2xl font-bold text-pokemon-purple mb-4">
-            🌟 How to Play / كيف تلعب 🌟
+        <div className="bg-pink-100 p-4 md:p-6 rounded-2xl mb-6 md:mb-8">
+          <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-4">
+            🌟 How to Play 🌟
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
             <div className="bg-white p-4 rounded-xl">
-              <div className="text-2xl mb-2">👆</div>
-              <p className="font-semibold">Touch and Learn</p>
-              <p className="text-sm">Touch Pokemon to hear letters</p>
+              <div className="text-xl md:text-2xl mb-2">👆</div>
+              <p className="font-semibold text-sm md:text-base">Touch and Learn</p>
+              <p className="text-xs md:text-sm">Touch Pokemon to hear letters</p>
             </div>
             <div className="bg-white p-4 rounded-xl">
-              <div className="text-2xl mb-2">🎯</div>
-              <p className="font-semibold">Choose Correctly</p>
-              <p className="text-sm">Pick the right letter or Pokemon</p>
+              <div className="text-xl md:text-2xl mb-2">🎯</div>
+              <p className="font-semibold text-sm md:text-base">Choose Correctly</p>
+              <p className="text-xs md:text-sm">Pick the right letter</p>
             </div>
           </div>
         </div>
@@ -67,14 +64,14 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
         {/* Start Button */}
         <Button 
           onClick={onStart}
-          className="lesson-button text-2xl py-6 px-12 animate-pulse hover:animate-none"
+          className="bg-pokemon-green hover:bg-green-600 text-white text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl font-bold shadow-lg animate-pulse hover:animate-none w-full md:w-auto"
         >
-          🚀 ابدأ التعلم / Start Learning! 🚀
+          🚀 Start Learning! 🚀
         </Button>
         
         {/* Age indicator */}
-        <p className="mt-4 text-pokemon-blue font-semibold">
-          👶 Perfect for ages 4+ / مناسب للأعمار ٤+
+        <p className="mt-4 text-pokemon-blue font-semibold text-sm md:text-base">
+          👶 Perfect for ages 4+
         </p>
       </Card>
     </div>

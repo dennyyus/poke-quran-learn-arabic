@@ -115,10 +115,10 @@ const Index = () => {
         />
         {showCelebration && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-3xl p-8 text-center animate-celebration">
-              <div className="text-6xl mb-4">🎉</div>
-              <h2 className="text-4xl font-bold text-pokemon-yellow mb-2">أحسنت!</h2>
-              <p className="text-2xl text-pokemon-blue">Great job!</p>
+            <div className="bg-white rounded-3xl p-6 md:p-8 text-center animate-celebration">
+              <div className="text-5xl md:text-6xl mb-4">🎉</div>
+              <h2 className="text-3xl md:text-4xl font-bold text-pokemon-yellow mb-2">Excellent!</h2>
+              <p className="text-xl md:text-2xl text-pokemon-blue">Great job!</p>
             </div>
           </div>
         )}
@@ -130,53 +130,53 @@ const Index = () => {
     <div className="min-h-screen p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-pokemon-blue mb-4">
-            📖 تعلم الحروف 🔤
+        <div className="text-center mb-6 md:mb-8">
+          <h1 className="text-3xl md:text-5xl font-bold text-pokemon-blue mb-4">
+            📖 Learn Letters 🔤
           </h1>
-          <p className="text-2xl text-pokemon-purple font-semibold">
+          <p className="text-lg md:text-2xl text-pokemon-purple font-semibold">
             Learn Arabic Letters with Pokemon!
           </p>
           
           {/* Progress Bar */}
-          <div className="mt-6 max-w-md mx-auto">
+          <div className="mt-4 md:mt-6 max-w-md mx-auto">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-lg font-semibold">التقدم / Progress</span>
-              <span className="text-lg font-bold text-pokemon-green">
+              <span className="text-base md:text-lg font-semibold">Progress</span>
+              <span className="text-base md:text-lg font-bold text-pokemon-green">
                 {completedLessons.length}/{arabicLessons.length}
               </span>
             </div>
-            <Progress value={progress} className="h-4" />
+            <Progress value={progress} className="h-3 md:h-4" />
           </div>
         </div>
 
         {/* Lesson Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {arabicLessons.map((lesson, index) => (
             <Card
               key={index}
-              className={`pokemon-card cursor-pointer ${
+              className={`bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-4 md:p-6 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 relative ${
                 completedLessons.includes(index) 
-                  ? 'bg-gradient-to-br from-green-100 to-green-200 border-green-400' 
-                  : 'hover:bg-gradient-to-br hover:from-yellow-50 hover:to-orange-50'
+                  ? 'bg-green-100 border-green-400' 
+                  : 'hover:bg-yellow-50'
               }`}
               onClick={() => handleLessonSelect(index)}
             >
               <div className="text-center">
                 {/* Completion Badge */}
                 {completedLessons.includes(index) && (
-                  <div className="absolute top-2 right-2 bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center">
+                  <div className="absolute top-2 right-2 bg-green-500 text-white rounded-full w-6 h-6 md:w-8 md:h-8 flex items-center justify-center text-sm md:text-base">
                     ✓
                   </div>
                 )}
                 
                 {/* Arabic Letter */}
-                <div className="arabic-letter text-pokemon-blue mb-4">
+                <div className="text-6xl md:text-7xl font-bold text-pokemon-blue mb-2 md:mb-4 font-arabic">
                   {lesson.letter}
                 </div>
                 
                 {/* Letter Name */}
-                <h3 className="text-2xl font-bold text-pokemon-purple mb-2">
+                <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-2 md:mb-4">
                   {lesson.name}
                 </h3>
                 
@@ -187,8 +187,8 @@ const Index = () => {
                 />
                 
                 {/* Start Button */}
-                <Button className="lesson-button mt-4 w-full">
-                  {completedLessons.includes(index) ? 'إعادة / Repeat' : 'ابدأ / Start'}
+                <Button className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-2 md:py-3 px-4 md:px-6 rounded-2xl mt-3 md:mt-4 w-full text-sm md:text-base">
+                  {completedLessons.includes(index) ? 'Repeat' : 'Start'}
                 </Button>
               </div>
             </Card>
@@ -196,8 +196,8 @@ const Index = () => {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-12 p-6 bg-white bg-opacity-70 rounded-3xl">
-          <p className="text-lg text-pokemon-purple">
+        <div className="text-center mt-8 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl">
+          <p className="text-base md:text-lg text-pokemon-purple">
             🌟 Keep learning and catch all the letters! 🌟
           </p>
         </div>
