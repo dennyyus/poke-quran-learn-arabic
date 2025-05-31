@@ -2,65 +2,47 @@
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import { LessonComponent } from '@/components/LessonComponent';
 import { PokemonCard } from '@/components/PokemonCard';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { CompletionCelebration } from '@/components/CompletionCelebration';
 
-// Arabic letters with their Pokemon associations
+// Complete Arabic alphabet with Pokemon associations
 const arabicLessons = [
-  { 
-    letter: 'ا', 
-    name: 'Alif', 
-    pokemonName: 'alakazam',
-    sound: 'أ',
-    examples: ['أحمد', 'أسد', 'أرز']
-  },
-  { 
-    letter: 'ب', 
-    name: 'Ba', 
-    pokemonName: 'bulbasaur',
-    sound: 'ب',
-    examples: ['بطة', 'بيت', 'بحر']
-  },
-  { 
-    letter: 'ت', 
-    name: 'Ta', 
-    pokemonName: 'totodile',
-    sound: 'ت',
-    examples: ['تفاح', 'تمر', 'ترتيب']
-  },
-  { 
-    letter: 'ث', 
-    name: 'Tha', 
-    pokemonName: 'throh',
-    sound: 'ث',
-    examples: ['ثوب', 'ثلج', 'ثعلب']
-  },
-  { 
-    letter: 'ج', 
-    name: 'Jim', 
-    pokemonName: 'jigglypuff',
-    sound: 'ج',
-    examples: ['جمل', 'جبل', 'جوز']
-  },
-  { 
-    letter: 'ح', 
-    name: 'Ha', 
-    pokemonName: 'haunter',
-    sound: 'ح',
-    examples: ['حصان', 'حليب', 'حديقة']
-  }
+  { letter: 'ا', name: 'Alif', pokemonName: 'alakazam', sound: 'أ', examples: ['أحمد', 'أسد', 'أرز'] },
+  { letter: 'ب', name: 'Ba', pokemonName: 'bulbasaur', sound: 'ب', examples: ['بطة', 'بيت', 'بحر'] },
+  { letter: 'ت', name: 'Ta', pokemonName: 'totodile', sound: 'ت', examples: ['تفاح', 'تمر', 'ترتيب'] },
+  { letter: 'ث', name: 'Tha', pokemonName: 'throh', sound: 'ث', examples: ['ثوب', 'ثلج', 'ثعلب'] },
+  { letter: 'ج', name: 'Jim', pokemonName: 'jigglypuff', sound: 'ج', examples: ['جمل', 'جبل', 'جوز'] },
+  { letter: 'ح', name: 'Ha', pokemonName: 'haunter', sound: 'ح', examples: ['حصان', 'حليب', 'حديقة'] },
+  { letter: 'خ', name: 'Kha', pokemonName: 'krabby', sound: 'خ', examples: ['خروف', 'خبز', 'خضار'] },
+  { letter: 'د', name: 'Dal', pokemonName: 'diglett', sound: 'د', examples: ['دجاج', 'دب', 'دولاب'] },
+  { letter: 'ذ', name: 'Dhal', pokemonName: 'drowzee', sound: 'ذ', examples: ['ذئب', 'ذهب', 'ذرة'] },
+  { letter: 'ر', name: 'Ra', pokemonName: 'rapidash', sound: 'ر', examples: ['رز', 'رجل', 'ربيع'] },
+  { letter: 'ز', name: 'Zayn', pokemonName: 'zubat', sound: 'ز', examples: ['زهرة', 'زيت', 'زرافة'] },
+  { letter: 'س', name: 'Sin', pokemonName: 'squirtle', sound: 'س', examples: ['سمك', 'سيارة', 'سماء'] },
+  { letter: 'ش', name: 'Shin', pokemonName: 'snorlax', sound: 'ش', examples: ['شمس', 'شجرة', 'شوكة'] },
+  { letter: 'ص', name: 'Sad', pokemonName: 'sandslash', sound: 'ص', examples: ['صقر', 'صندوق', 'صابون'] },
+  { letter: 'ض', name: 'Dad', pokemonName: 'crobat', sound: 'ض', examples: ['ضفدع', 'ضوء', 'ضرس'] },
+  { letter: 'ط', name: 'Ta', pokemonName: 'tauros', sound: 'ط', examples: ['طائر', 'طاولة', 'طماطم'] },
+  { letter: 'ظ', name: 'Za', pokemonName: 'zapdos', sound: 'ظ', examples: ['ظل', 'ظهر', 'ظرف'] },
+  { letter: 'ع', name: 'Ayn', pokemonName: 'eevee', sound: 'ع', examples: ['عين', 'عصفور', 'عنب'] },
+  { letter: 'غ', name: 'Ghayn', pokemonName: 'gastly', sound: 'غ', examples: ['غراب', 'غزال', 'غيوم'] },
+  { letter: 'ف', name: 'Fa', pokemonName: 'fearow', sound: 'ف', examples: ['فيل', 'فراشة', 'فول'] },
+  { letter: 'ق', name: 'Qaf', pokemonName: 'quagsire', sound: 'ق', examples: ['قطة', 'قلم', 'قمر'] },
+  { letter: 'ك', name: 'Kaf', pokemonName: 'kadabra', sound: 'ك', examples: ['كتاب', 'كلب', 'كرة'] },
+  { letter: 'ل', name: 'Lam', pokemonName: 'lapras', sound: 'ل', examples: ['ليمون', 'لعبة', 'لحم'] },
+  { letter: 'م', name: 'Mim', pokemonName: 'mewtwo', sound: 'م', examples: ['ماء', 'موز', 'مفتاح'] },
+  { letter: 'ن', name: 'Nun', pokemonName: 'noctowl', sound: 'ن', examples: ['نار', 'نجمة', 'نمل'] },
+  { letter: 'ه', name: 'Ha', pokemonName: 'hitmonchan', sound: 'ه', examples: ['هدية', 'هواء', 'هاتف'] },
+  { letter: 'و', name: 'Waw', pokemonName: 'wartortle', sound: 'و', examples: ['ورد', 'ولد', 'وجه'] },
+  { letter: 'ي', name: 'Ya', pokemonName: 'yanma', sound: 'ي', examples: ['يد', 'يوم', 'ياسمين'] }
 ];
 
 const Index = () => {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'lessons' | 'lesson' | 'celebration'>('welcome');
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const [completedLessons, setCompletedLessons] = useState<number[]>([]);
   const [showCelebration, setShowCelebration] = useState(false);
-
-  const progress = (completedLessons.length / arabicLessons.length) * 100;
 
   const handleStartLearning = () => {
     setCurrentScreen('lessons');
@@ -72,17 +54,14 @@ const Index = () => {
   };
 
   const handleLessonComplete = () => {
-    if (!completedLessons.includes(currentLessonIndex)) {
-      setCompletedLessons([...completedLessons, currentLessonIndex]);
-    }
-    
     setShowCelebration(true);
     setTimeout(() => {
       setShowCelebration(false);
-      if (completedLessons.length + 1 === arabicLessons.length) {
-        setCurrentScreen('celebration');
+      if (currentLessonIndex + 1 < arabicLessons.length) {
+        setCurrentLessonIndex(currentLessonIndex + 1);
+        setCurrentScreen('lesson');
       } else {
-        setCurrentScreen('lessons');
+        setCurrentScreen('celebration');
       }
     }, 3000);
   };
@@ -92,7 +71,6 @@ const Index = () => {
   };
 
   const handleRestart = () => {
-    setCompletedLessons([]);
     setCurrentLessonIndex(0);
     setCurrentScreen('welcome');
   };
@@ -137,46 +115,24 @@ const Index = () => {
           <p className="text-lg md:text-2xl text-pokemon-purple font-semibold">
             Learn Arabic Letters with Pokemon!
           </p>
-          
-          {/* Progress Bar */}
-          <div className="mt-4 md:mt-6 max-w-md mx-auto">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-base md:text-lg font-semibold">Progress</span>
-              <span className="text-base md:text-lg font-bold text-pokemon-green">
-                {completedLessons.length}/{arabicLessons.length}
-              </span>
-            </div>
-            <Progress value={progress} className="h-3 md:h-4" />
-          </div>
         </div>
 
         {/* Lesson Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4">
           {arabicLessons.map((lesson, index) => (
             <Card
               key={index}
-              className={`bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-4 md:p-6 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 relative ${
-                completedLessons.includes(index) 
-                  ? 'bg-green-100 border-green-400' 
-                  : 'hover:bg-yellow-50'
-              }`}
+              className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105"
               onClick={() => handleLessonSelect(index)}
             >
               <div className="text-center">
-                {/* Completion Badge */}
-                {completedLessons.includes(index) && (
-                  <div className="absolute top-2 right-2 bg-green-500 text-white rounded-full w-6 h-6 md:w-8 md:h-8 flex items-center justify-center text-sm md:text-base">
-                    ✓
-                  </div>
-                )}
-                
                 {/* Arabic Letter */}
-                <div className="text-6xl md:text-7xl font-bold text-pokemon-blue mb-2 md:mb-4 font-arabic">
+                <div className="text-4xl md:text-5xl font-bold text-pokemon-blue mb-2 font-arabic">
                   {lesson.letter}
                 </div>
                 
                 {/* Letter Name */}
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-2 md:mb-4">
+                <h3 className="text-sm md:text-lg font-bold text-pokemon-purple mb-2">
                   {lesson.name}
                 </h3>
                 
@@ -187,8 +143,8 @@ const Index = () => {
                 />
                 
                 {/* Start Button */}
-                <Button className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-2 md:py-3 px-4 md:px-6 rounded-2xl mt-3 md:mt-4 w-full text-sm md:text-base">
-                  {completedLessons.includes(index) ? 'Repeat' : 'Start'}
+                <Button className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-1 md:py-2 px-2 md:px-4 rounded-2xl mt-2 w-full text-xs md:text-sm">
+                  Start
                 </Button>
               </div>
             </Card>

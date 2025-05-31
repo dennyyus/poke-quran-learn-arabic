@@ -1,12 +1,28 @@
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Volume2 } from 'lucide-react';
 
 interface WelcomeScreenProps {
   onStart: () => void;
 }
 
 export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
+  const playWelcomeSound = () => {
+    const utterance = new SpeechSynthesisUtterance('مرحبا بكم في تعلم الحروف العربية');
+    utterance.lang = 'ar-SA';
+    utterance.rate = 0.8;
+    utterance.pitch = 1.1;
+    
+    const voices = speechSynthesis.getVoices();
+    const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+    if (arabicVoice) {
+      utterance.voice = arabicVoice;
+    }
+    
+    speechSynthesis.speak(utterance);
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
       <Card className="max-w-2xl mx-auto p-6 md:p-8 text-center bg-white bg-opacity-90 rounded-3xl shadow-2xl">
@@ -19,6 +35,16 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
           <p className="text-lg md:text-xl text-pokemon-blue">
             Learn Arabic letters with Pokemon!
           </p>
+          
+          {/* Audio Button */}
+          <Button
+            onClick={playWelcomeSound}
+            variant="outline"
+            className="mt-4 border-pokemon-blue text-pokemon-blue hover:bg-pokemon-blue hover:text-white"
+          >
+            <Volume2 className="w-5 h-5 mr-2" />
+            Hear Welcome Message
+          </Button>
         </div>
 
         {/* Features */}

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -18,10 +19,16 @@ interface QuizComponentProps {
   onBack: () => void;
 }
 
-// Other Arabic letters for wrong answers
+// Arabic letters for wrong answers
 const distractorLetters = [
   'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'
 ];
+
+// Harakat (diacritics)
+const harakat = ['َ', 'ِ', 'ُ']; // fathah, kasrah, dhammah
+
+// Different Pokemon for each question
+const quizPokemon = ['pikachu', 'charizard', 'blastoise', 'venusaur', 'jigglypuff', 'psyduck'];
 
 export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -30,10 +37,11 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   const [showResult, setShowResult] = useState(false);
   const [quizComplete, setQuizComplete] = useState(false);
 
-  // Quiz questions - all showing Pokemon and asking for the letter
+  // Quiz questions with different Pokemon and harakat
   const questions = [
     {
       question: `Which letter does this Pokemon start with?`,
+      pokemonName: quizPokemon[0],
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
@@ -42,18 +50,22 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     },
     {
       question: `What is the first letter of this Pokemon?`,
+      pokemonName: quizPokemon[1],
       correctAnswer: lesson.letter,
       options: [
         lesson.letter,
-        ...distractorLetters.filter(l => l !== lesson.letter).slice(0, 3)
+        ...distractorLetters.filter(l => l !== lesson.letter).slice(4, 7)
       ].sort(() => Math.random() - 0.5)
     },
     {
-      question: `Find the first letter of this Pokemon`,
-      correctAnswer: lesson.letter,
+      question: `Find the first letter with harakat`,
+      pokemonName: quizPokemon[2],
+      correctAnswer: lesson.letter + harakat[Math.floor(Math.random() * harakat.length)],
       options: [
-        lesson.letter,
-        ...distractorLetters.filter(l => l !== lesson.letter).slice(0, 3)
+        lesson.letter + harakat[0],
+        lesson.letter + harakat[1],
+        lesson.letter + harakat[2],
+        distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
       ].sort(() => Math.random() - 0.5)
     }
   ];
@@ -64,7 +76,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     setSelectedAnswer(answer);
     setShowResult(true);
     
-    if (answer === currentQ.correctAnswer) {
+    if (answer === currentQ.correctAnswer || (currentQuestion === 2 && answer.includes(lesson.letter))) {
       setScore(score + 1);
     }
 
@@ -90,7 +102,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
 
   if (quizComplete) {
     const percentage = (score / questions.length) * 100;
-    const passed = percentage >= 66; // Need 2/3 correct to pass
+    const passed = percentage >= 66;
 
     return (
       <div className="min-h-screen p-4 flex items-center justify-center">
@@ -114,7 +126,6 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             }
           </p>
 
-          {/* Letter and Pokemon Review */}
           <div className="bg-yellow-100 p-4 md:p-6 rounded-2xl mb-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div>
@@ -201,7 +212,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
 
             {/* Always show Pokemon */}
             <div className="mb-6 md:mb-8">
-              <PokemonCard pokemonName={lesson.pokemonName} />
+              <PokemonCard pokemonName={currentQ.pokemonName} />
             </div>
           </div>
         </Card>
@@ -210,7 +221,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {currentQ.options.map((option, index) => {
             const isSelected = selectedAnswer === option;
-            const isCorrect = option === currentQ.correctAnswer;
+            const isCorrect = option === currentQ.correctAnswer || (currentQuestion === 2 && option.includes(lesson.letter));
             
             return (
               <div key={index} className="relative">
@@ -218,15 +229,14 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
                   className={`p-4 md:p-6 text-center cursor-pointer transition-all duration-300 border-4 relative ${
                     showResult && isSelected
                       ? isCorrect 
-                        ? 'border-green-500 bg-green-50' 
+                        ? 'border-green-500 bg-white' 
                         : 'border-red-500 bg-red-50'
                       : 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-lg hover:scale-105'
                   }`}
                   onClick={() => !showResult && handleAnswerSelect(option)}
                 >
-                  {/* Moved checkmark lower and made it smaller */}
                   {showResult && isSelected && (
-                    <div className={`absolute top-1 right-1 text-2xl md:text-3xl ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
+                    <div className={`absolute -top-2 -right-2 text-2xl md:text-3xl ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
                       {isCorrect ? '✅' : '❌'}
                     </div>
                   )}
@@ -244,9 +254,9 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
         {showResult && (
           <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
             <div className={`text-4xl md:text-6xl animate-celebration ${
-              selectedAnswer === currentQ.correctAnswer ? 'text-green-500' : 'text-red-500'
+              (selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? 'text-green-500' : 'text-red-500'
             }`}>
-              {selectedAnswer === currentQ.correctAnswer ? '🎉 Correct!' : '💪 Try again!'}
+              {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? '🎉 Correct!' : '💪 Try again!'}
             </div>
           </div>
         )}

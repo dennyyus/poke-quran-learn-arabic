@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PokemonCard } from './PokemonCard';
 import { QuizComponent } from './QuizComponent';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Volume2 } from 'lucide-react';
 
 interface Lesson {
   letter: string;
@@ -37,8 +37,22 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
   };
 
   const playLetterSound = () => {
-    console.log(`Playing sound for letter: ${lesson.sound}`);
+    // Create speech synthesis for Arabic letter
+    const utterance = new SpeechSynthesisUtterance(lesson.sound);
+    utterance.lang = 'ar-SA'; // Arabic language
+    utterance.rate = 0.7;
+    utterance.pitch = 1.2;
     
+    // Try to find Arabic voice, fallback to default
+    const voices = speechSynthesis.getVoices();
+    const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+    if (arabicVoice) {
+      utterance.voice = arabicVoice;
+    }
+    
+    speechSynthesis.speak(utterance);
+    
+    // Visual feedback
     const button = document.getElementById('letter-sound-btn');
     if (button) {
       button.classList.add('animate-wiggle');
@@ -47,6 +61,20 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
       }, 1000);
     }
   };
+
+  // Load voices when component mounts
+  useEffect(() => {
+    const loadVoices = () => {
+      speechSynthesis.getVoices();
+    };
+    
+    loadVoices();
+    speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    
+    return () => {
+      speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+    };
+  }, []);
 
   if (step === 'quiz') {
     return (
@@ -94,9 +122,10 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
                   <button
                     id="letter-sound-btn"
                     onClick={playLetterSound}
-                    className="arabic-letter text-pokemon-blue bg-yellow-100 rounded-3xl p-6 md:p-8 border-4 border-pokemon-yellow hover:scale-110 transition-all duration-300 cursor-pointer"
+                    className="arabic-letter text-pokemon-blue bg-yellow-100 rounded-3xl p-6 md:p-8 border-4 border-pokemon-yellow hover:scale-110 transition-all duration-300 cursor-pointer flex items-center justify-center gap-4"
                   >
                     {lesson.letter}
+                    <Volume2 className="w-8 h-8 md:w-12 md:h-12 text-pokemon-blue" />
                   </button>
                   <p className="text-lg md:text-xl mt-4 text-pokemon-purple font-semibold">
                     Click to hear the sound!
@@ -184,11 +213,15 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
                   <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-4">
                     Trace the Letter
                   </h3>
-                  <div className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-4 md:p-6 border-4 border-dashed border-pokemon-yellow">
+                  <button
+                    onClick={playLetterSound}
+                    className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-4 md:p-6 border-4 border-dashed border-pokemon-yellow cursor-pointer hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 mx-auto"
+                  >
                     {lesson.letter}
-                  </div>
+                    <Volume2 className="w-6 h-6 md:w-8 md:h-8 text-pokemon-blue" />
+                  </button>
                   <p className="text-base md:text-lg mt-4 text-pokemon-orange">
-                    Practice writing in the air!
+                    Click to hear the sound!
                   </p>
                 </div>
 
