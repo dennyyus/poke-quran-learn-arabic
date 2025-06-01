@@ -1,4 +1,5 @@
 
+
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 
@@ -77,10 +78,10 @@ export const PokemonCard = ({
 
   const cardClasses = `
     ${isPreview ? 'p-3 md:p-4' : 'p-4 md:p-6'} 
-    bg-white rounded-2xl shadow-lg border-2 transition-all duration-300 relative cursor-pointer
+    bg-white rounded-2xl shadow-lg border border-gray-200 transition-all duration-300 relative cursor-pointer
     ${showResult && isCorrectAnswer ? 'border-green-500 bg-green-50' : ''}
     ${showResult && !isCorrectAnswer ? 'border-red-500 bg-red-50' : ''}
-    ${!showResult ? 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-xl hover:scale-105' : ''}
+    ${!showResult ? 'hover:border-blue-400 hover:shadow-xl hover:scale-105' : ''}
   `;
 
   if (loading) {

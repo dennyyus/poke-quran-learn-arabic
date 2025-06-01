@@ -1,4 +1,5 @@
 
+
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -99,7 +100,7 @@ const Index = () => {
           <Button
             onClick={handleBackToWelcome}
             variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border-2 border-gray-300 hover:border-pokemon-blue hover:bg-pokemon-blue hover:text-white transition-all"
+            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border border-gray-300 shadow-md hover:shadow-lg hover:border-blue-400 transition-all"
           >
             <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
             Back
@@ -119,7 +120,7 @@ const Index = () => {
           {arabicLessons.map((lesson, index) => (
             <Card
               key={index}
-              className="bg-white rounded-2xl shadow-md border border-gray-200 p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 hover:border-pokemon-blue"
+              className="bg-white rounded-2xl shadow-md border border-gray-200 p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 hover:border-blue-400"
               onClick={() => handleLessonSelect(index)}
             >
               <div className="text-center">
@@ -144,7 +145,7 @@ const Index = () => {
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-6 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl">
+        <div className="text-center mt-6 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl border border-gray-200 shadow-sm">
           <p className="text-sm md:text-lg text-pokemon-purple">
             🌟 Keep learning and catch all the letters! 🌟
           </p>

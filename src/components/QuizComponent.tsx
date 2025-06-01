@@ -1,4 +1,5 @@
 
+
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -233,7 +234,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
 
     return (
       <div className="min-h-screen p-4 flex items-center justify-center">
-        <Card className="bg-white border-4 border-blue-500 rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center">
+        <Card className="bg-white rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center border border-gray-200">
           <div className="text-6xl md:text-8xl mb-6">
             {passed ? '🎉' : '💪'}
           </div>
@@ -253,7 +254,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             }
           </p>
 
-          <div className="bg-yellow-100 p-4 md:p-6 rounded-2xl mb-6">
+          <div className="bg-gray-50 p-4 md:p-6 rounded-2xl mb-6 border border-gray-200">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-orange-600 mb-2">Letter</h3>
@@ -272,7 +273,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             {!passed && (
               <Button
                 onClick={handleQuizRestart}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-2xl"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all"
               >
                 Try Again 🔄
               </Button>
@@ -280,7 +281,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             
             <Button
               onClick={handleContinue}
-              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-2xl"
+              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all"
             >
               {passed ? 'Continue' : 'Continue Anyway'} ✨
             </Button>
@@ -303,7 +304,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
           <Button
             onClick={onBack}
             variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl"
+            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
           >
             <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
             Back
@@ -326,7 +327,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
         </div>
 
         {/* Question with Pokemon */}
-        <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8">
+        <Card className="bg-white rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8 border border-gray-200">
           <div className="text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-pokemon-blue mb-4 md:mb-6">
               {currentQ.question}
@@ -348,12 +349,12 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             return (
               <div key={index} className="relative">
                 <Card
-                  className={`p-4 md:p-6 text-center cursor-pointer transition-all duration-300 border-4 relative ${
+                  className={`p-4 md:p-6 text-center cursor-pointer transition-all duration-300 relative border border-gray-200 ${
                     showResult && isSelected
                       ? isCorrect 
-                        ? 'border-green-500 bg-white' 
-                        : 'border-red-500 bg-red-50'
-                      : 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-lg hover:scale-105'
+                        ? 'border-green-500 bg-green-50 shadow-lg' 
+                        : 'border-red-500 bg-red-50 shadow-lg'
+                      : 'hover:border-blue-400 hover:shadow-lg hover:scale-105 bg-white shadow-md'
                   }`}
                   onClick={() => !showResult && handleAnswerSelect(option)}
                 >
@@ -380,7 +381,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
         {/* Result Message with white background */}
         {showResult && (
           <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <div className={`bg-white p-6 md:p-8 rounded-3xl shadow-2xl border-4 animate-celebration ${
+            <div className={`bg-white p-6 md:p-8 rounded-3xl shadow-2xl border animate-celebration ${
               (selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) 
                 ? 'border-green-500 text-green-600' 
                 : 'border-red-500 text-red-600'
