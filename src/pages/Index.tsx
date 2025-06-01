@@ -6,6 +6,7 @@ import { LessonComponent } from '@/components/LessonComponent';
 import { PokemonCard } from '@/components/PokemonCard';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { CompletionCelebration } from '@/components/CompletionCelebration';
+import { ArrowLeft } from 'lucide-react';
 
 // Expanded Arabic alphabet with more Pokemon associations
 const arabicLessons = [
@@ -61,6 +62,10 @@ const Index = () => {
     setCurrentScreen('lessons');
   };
 
+  const handleBackToWelcome = () => {
+    setCurrentScreen('welcome');
+  };
+
   const handleRestart = () => {
     setCurrentLessonIndex(0);
     setCurrentScreen('welcome');
@@ -89,11 +94,24 @@ const Index = () => {
   return (
     <div className="min-h-screen p-4">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-4 md:mb-8">
-          <h1 className="text-2xl md:text-4xl font-bold text-pokemon-blue mb-2 md:mb-4">
-            Choose a letter & Pokemon
-          </h1>
+        {/* Header with Back Button */}
+        <div className="flex items-center justify-between mb-4 md:mb-8">
+          <Button
+            onClick={handleBackToWelcome}
+            variant="outline"
+            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border-2 border-gray-300 hover:border-pokemon-blue hover:bg-pokemon-blue hover:text-white transition-all"
+          >
+            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            Back
+          </Button>
+          
+          <div className="text-center">
+            <h1 className="text-2xl md:text-4xl font-bold text-pokemon-blue mb-2 md:mb-4">
+              Choose a letter & Pokemon
+            </h1>
+          </div>
+          
+          <div className="w-16 md:w-24"></div>
         </div>
 
         {/* Lesson Grid */}
@@ -101,7 +119,7 @@ const Index = () => {
           {arabicLessons.map((lesson, index) => (
             <Card
               key={index}
-              className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-pokemon-blue"
+              className="bg-white rounded-2xl shadow-md border border-gray-200 p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 hover:border-pokemon-blue"
               onClick={() => handleLessonSelect(index)}
             >
               <div className="text-center">

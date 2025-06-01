@@ -22,7 +22,6 @@ interface LessonComponentProps {
 
 export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentProps) => {
   const [step, setStep] = useState<'practice' | 'quiz'>('practice');
-  const [showExamples, setShowExamples] = useState(false);
 
   const handleNextStep = () => {
     if (step === 'practice') {
@@ -53,9 +52,9 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
     // Visual feedback
     const button = document.getElementById('letter-sound-btn');
     if (button) {
-      button.classList.add('animate-wiggle');
+      button.classList.add('animate-pulse');
       setTimeout(() => {
-        button.classList.remove('animate-wiggle');
+        button.classList.remove('animate-pulse');
       }, 1000);
     }
   };
@@ -92,7 +91,7 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
           <Button
             onClick={onBack}
             variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl"
+            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border-2 border-gray-300 hover:border-pokemon-blue hover:bg-pokemon-blue hover:text-white transition-all"
           >
             <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
             Back
@@ -109,7 +108,7 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
 
         <div className="space-y-6 md:space-y-8">
           {/* Practice Instructions */}
-          <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-6 md:p-8 text-center">
+          <Card className="bg-white rounded-3xl shadow-lg p-6 md:p-8 text-center border border-gray-200">
             <h2 className="text-2xl md:text-3xl font-bold text-pokemon-blue mb-4">
               🎯 Practice with {lesson.name}!
             </h2>
@@ -120,76 +119,43 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
             {/* Practice Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {/* Letter Practice */}
-              <div className="bg-yellow-100 p-4 md:p-6 rounded-2xl">
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-orange mb-4">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 md:p-8 rounded-2xl border border-blue-200">
+                <h3 className="text-xl md:text-2xl font-bold text-pokemon-blue mb-4">
                   Trace the Letter
                 </h3>
                 <button
                   id="letter-sound-btn"
                   onClick={playLetterSound}
-                  className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-4 md:p-6 border-4 border-dashed border-pokemon-yellow cursor-pointer hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 mx-auto"
+                  className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-6 md:p-8 border-2 border-pokemon-blue cursor-pointer hover:scale-105 hover:bg-blue-50 transition-all duration-300 flex items-center justify-center gap-3 mx-auto shadow-md"
                 >
-                  {lesson.letter}
-                  <Volume2 className="w-6 h-6 md:w-8 md:h-8 text-pokemon-blue" />
+                  <span className="text-6xl md:text-7xl font-bold">{lesson.letter}</span>
+                  <Volume2 className="w-8 h-8 md:w-10 md:h-10 text-pokemon-blue" />
                 </button>
-                <p className="text-base md:text-lg mt-4 text-pokemon-orange">
+                <p className="text-base md:text-lg mt-4 text-pokemon-blue font-medium">
                   Click to hear the sound!
                 </p>
               </div>
 
               {/* Pokemon Practice */}
-              <div className="bg-blue-100 p-4 md:p-6 rounded-2xl">
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-4">
+              <div className="bg-gradient-to-br from-green-50 to-emerald-100 p-6 md:p-8 rounded-2xl border border-green-200">
+                <h3 className="text-xl md:text-2xl font-bold text-pokemon-green mb-4">
                   Remember the Pokemon
                 </h3>
-                <PokemonCard pokemonName={lesson.pokemonName} />
-                <p className="text-base md:text-lg mt-4 text-pokemon-purple">
+                <div className="transform hover:scale-105 transition-transform">
+                  <PokemonCard pokemonName={lesson.pokemonName} />
+                </div>
+                <p className="text-base md:text-lg mt-4 text-pokemon-green font-medium">
                   Say the name out loud!
                 </p>
               </div>
             </div>
           </Card>
 
-          {/* Examples Section */}
-          <Card className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-4 md:p-6">
-            <div className="text-center">
-              <Button
-                onClick={() => setShowExamples(!showExamples)}
-                className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-2xl mb-4"
-              >
-                {showExamples ? 'Hide Examples' : 'Show Examples'} 🔍
-              </Button>
-              
-              {showExamples && (
-                <div className="animate-fade-in">
-                  <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-4">
-                    Words that start with {lesson.letter}
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {lesson.examples.map((example, index) => (
-                      <div
-                        key={index}
-                        className="bg-blue-100 p-4 md:p-6 rounded-2xl border-2 border-pokemon-blue"
-                      >
-                        <div className="text-2xl md:text-3xl font-arabic font-bold text-pokemon-blue mb-2">
-                          {example}
-                        </div>
-                        <div className="text-sm md:text-lg text-pokemon-purple">
-                          Starts with {lesson.letter}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </Card>
-
-          {/* Ready for Quiz */}
+          {/* Ready for Quiz - Moved higher */}
           <div className="text-center">
             <Button
               onClick={handleNextStep}
-              className="bg-pokemon-green hover:bg-green-600 text-white font-bold text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl animate-pulse hover:animate-none w-full md:w-auto"
+              className="bg-pokemon-green hover:bg-green-600 text-white font-bold text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl animate-pulse hover:animate-none w-full md:w-auto shadow-lg hover:shadow-xl transition-all"
             >
               I'm Ready for the Quiz! 🏆
             </Button>
