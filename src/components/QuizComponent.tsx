@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -63,6 +62,61 @@ const getPokemonForLetter = (letter: string) => {
   return pokemonByLetter[letter] || ['pikachu'];
 };
 
+// Audio feedback functions
+const playCorrectSound = () => {
+  // Create a cheerful sound using Web Audio API
+  const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  // Cheerful ascending melody
+  const frequencies = [523.25, 659.25, 783.99]; // C5, E5, G5
+  let time = audioContext.currentTime;
+  
+  frequencies.forEach((freq, index) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    
+    osc.frequency.setValueAtTime(freq, time + index * 0.1);
+    osc.type = 'sine';
+    
+    gain.gain.setValueAtTime(0, time + index * 0.1);
+    gain.gain.linearRampToValueAtTime(0.3, time + index * 0.1 + 0.05);
+    gain.gain.linearRampToValueAtTime(0, time + index * 0.1 + 0.15);
+    
+    osc.start(time + index * 0.1);
+    osc.stop(time + index * 0.1 + 0.15);
+  });
+};
+
+const playIncorrectSound = () => {
+  // Create a gentle "try again" sound
+  const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  // Gentle descending tone
+  oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+  oscillator.frequency.linearRampToValueAtTime(330, audioContext.currentTime + 0.3);
+  oscillator.type = 'sine';
+  
+  gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+  gainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.05);
+  gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.3);
+  
+  oscillator.start(audioContext.currentTime);
+  oscillator.stop(audioContext.currentTime + 0.3);
+};
+
 export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
@@ -122,8 +176,13 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     setSelectedAnswer(answer);
     setShowResult(true);
     
-    if (answer === currentQ.correctAnswer || (currentQuestion === 2 && answer.includes(lesson.letter))) {
+    const isCorrect = answer === currentQ.correctAnswer || (currentQuestion === 2 && answer.includes(lesson.letter));
+    
+    if (isCorrect) {
       setScore(score + 1);
+      playCorrectSound();
+    } else {
+      playIncorrectSound();
     }
 
     // Auto-advance after showing result

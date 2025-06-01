@@ -22,6 +22,7 @@ interface LessonComponentProps {
 
 export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentProps) => {
   const [step, setStep] = useState<'practice' | 'quiz'>('practice');
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
 
   const handleNextStep = () => {
     if (step === 'practice') {
@@ -34,20 +35,26 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
   };
 
   const playLetterSound = () => {
+    // Cancel any existing speech
+    speechSynthesis.cancel();
+    
     // Create speech synthesis for Arabic letter
     const utterance = new SpeechSynthesisUtterance(lesson.sound);
     utterance.lang = 'ar-SA'; // Arabic language
-    utterance.rate = 0.7;
-    utterance.pitch = 1.2;
+    utterance.rate = 0.6;
+    utterance.pitch = 1.1;
+    utterance.volume = 1.0;
     
     // Try to find Arabic voice, fallback to default
     const voices = speechSynthesis.getVoices();
-    const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+    const arabicVoice = voices.find(voice => 
+      voice.lang.includes('ar') || 
+      voice.name.toLowerCase().includes('arabic')
+    );
+    
     if (arabicVoice) {
       utterance.voice = arabicVoice;
     }
-    
-    speechSynthesis.speak(utterance);
     
     // Visual feedback
     const button = document.getElementById('letter-sound-btn');
@@ -55,21 +62,41 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
       button.classList.add('animate-pulse');
       setTimeout(() => {
         button.classList.remove('animate-pulse');
-      }, 1000);
+      }, 1500);
     }
+    
+    // Error handling
+    utterance.onerror = (event) => {
+      console.log('Speech synthesis error:', event);
+    };
+    
+    utterance.onend = () => {
+      console.log('Speech synthesis completed');
+    };
+    
+    // Speak the letter
+    speechSynthesis.speak(utterance);
   };
 
   // Load voices when component mounts
   useEffect(() => {
     const loadVoices = () => {
-      speechSynthesis.getVoices();
+      const voices = speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        setVoicesLoaded(true);
+      }
     };
     
+    // Load voices immediately if available
     loadVoices();
+    
+    // Listen for voices changed event
     speechSynthesis.addEventListener('voiceschanged', loadVoices);
     
+    // Cleanup
     return () => {
       speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+      speechSynthesis.cancel();
     };
   }, []);
 
@@ -126,7 +153,8 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
                 <button
                   id="letter-sound-btn"
                   onClick={playLetterSound}
-                  className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-6 md:p-8 border-2 border-pokemon-blue cursor-pointer hover:scale-105 hover:bg-blue-50 transition-all duration-300 flex items-center justify-center gap-3 mx-auto shadow-md"
+                  className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-6 md:p-8 border-2 border-pokemon-blue cursor-pointer hover:scale-105 hover:bg-blue-50 transition-all duration-300 flex items-center justify-center gap-3 mx-auto shadow-md active:scale-95"
+                  disabled={!voicesLoaded}
                 >
                   <span className="text-6xl md:text-7xl font-bold">{lesson.letter}</span>
                   <Volume2 className="w-8 h-8 md:w-10 md:h-10 text-pokemon-blue" />
