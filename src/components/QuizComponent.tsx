@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -295,7 +296,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   }
 
   return (
-    <div className="min-h-screen p-4">
+    <div className="min-h-screen p-4 relative">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-4 md:mb-6">
@@ -370,6 +371,11 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
             );
           })}
         </div>
+
+        {/* Shadow overlay when showing result */}
+        {showResult && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-40" />
+        )}
 
         {/* Result Message with white background */}
         {showResult && (
