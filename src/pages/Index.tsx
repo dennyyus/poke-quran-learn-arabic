@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,24 +7,24 @@ import { PokemonCard } from '@/components/PokemonCard';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { CompletionCelebration } from '@/components/CompletionCelebration';
 
-// Complete Arabic alphabet with Pokemon associations that match the letter sounds
+// Expanded Arabic alphabet with more Pokemon associations
 const arabicLessons = [
   { letter: 'ا', name: 'Alif', pokemonName: 'alakazam', sound: 'أ', examples: ['أحمد', 'أسد', 'أرز'] },
   { letter: 'ب', name: 'Ba', pokemonName: 'bulbasaur', sound: 'ب', examples: ['بطة', 'بيت', 'بحر'] },
   { letter: 'ت', name: 'Ta', pokemonName: 'totodile', sound: 'ت', examples: ['تفاح', 'تمر', 'ترتيب'] },
-  { letter: 'ث', name: 'Tha', pokemonName: 'throh', sound: 'ث', examples: ['ثوب', 'ثلج', 'ثعلب'] },
+  { letter: 'ث', name: 'Tha', pokemonName: 'tauros', sound: 'ث', examples: ['ثوب', 'ثلج', 'ثعلب'] },
   { letter: 'ج', name: 'Jim', pokemonName: 'jigglypuff', sound: 'ج', examples: ['جمل', 'جبل', 'جوز'] },
   { letter: 'ح', name: 'Ha', pokemonName: 'hitmonlee', sound: 'ح', examples: ['حصان', 'حليب', 'حديقة'] },
   { letter: 'خ', name: 'Kha', pokemonName: 'krabby', sound: 'خ', examples: ['خروف', 'خبز', 'خضار'] },
   { letter: 'د', name: 'Dal', pokemonName: 'diglett', sound: 'د', examples: ['دجاج', 'دب', 'دولاب'] },
-  { letter: 'ذ', name: 'Dhal', pokemonName: 'drowzee', sound: 'ذ', examples: ['ذئب', 'ذهب', 'ذرة'] },
+  { letter: 'ذ', name: 'Dhal', pokemonName: 'dragonite', sound: 'ذ', examples: ['ذئب', 'ذهب', 'ذرة'] },
   { letter: 'ر', name: 'Ra', pokemonName: 'rapidash', sound: 'ر', examples: ['رز', 'رجل', 'ربيع'] },
   { letter: 'ز', name: 'Zayn', pokemonName: 'zubat', sound: 'ز', examples: ['زهرة', 'زيت', 'زرافة'] },
   { letter: 'س', name: 'Sin', pokemonName: 'squirtle', sound: 'س', examples: ['سمك', 'سيارة', 'سماء'] },
   { letter: 'ش', name: 'Shin', pokemonName: 'snorlax', sound: 'ش', examples: ['شمس', 'شجرة', 'شوكة'] },
   { letter: 'ص', name: 'Sad', pokemonName: 'sandslash', sound: 'ص', examples: ['صقر', 'صندوق', 'صابون'] },
   { letter: 'ض', name: 'Dad', pokemonName: 'crobat', sound: 'ض', examples: ['ضفدع', 'ضوء', 'ضرس'] },
-  { letter: 'ط', name: 'Ta', pokemonName: 'tauros', sound: 'ط', examples: ['طائر', 'طاولة', 'طماطم'] },
+  { letter: 'ط', name: 'Ta', pokemonName: 'tangela', sound: 'ط', examples: ['طائر', 'طاولة', 'طماطم'] },
   { letter: 'ظ', name: 'Za', pokemonName: 'zapdos', sound: 'ظ', examples: ['ظل', 'ظهر', 'ظرف'] },
   { letter: 'ع', name: 'Ayn', pokemonName: 'eevee', sound: 'ع', examples: ['عين', 'عصفور', 'عنب'] },
   { letter: 'غ', name: 'Ghayn', pokemonName: 'gastly', sound: 'غ', examples: ['غراب', 'غزال', 'غيوم'] },
@@ -89,13 +90,10 @@ const Index = () => {
     <div className="min-h-screen p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-6 md:mb-8">
-          <h1 className="text-3xl md:text-5xl font-bold text-pokemon-blue mb-4">
-            📖 Learn Letters 🔤
+        <div className="text-center mb-4 md:mb-8">
+          <h1 className="text-2xl md:text-4xl font-bold text-pokemon-blue mb-2 md:mb-4">
+            Choose a letter & Pokemon
           </h1>
-          <p className="text-lg md:text-2xl text-pokemon-purple font-semibold">
-            Learn Arabic Letters with Pokemon!
-          </p>
         </div>
 
         {/* Lesson Grid */}
@@ -103,17 +101,17 @@ const Index = () => {
           {arabicLessons.map((lesson, index) => (
             <Card
               key={index}
-              className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105"
+              className="bg-white border-4 border-pokemon-yellow rounded-3xl shadow-lg p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-pokemon-blue"
               onClick={() => handleLessonSelect(index)}
             >
               <div className="text-center">
                 {/* Arabic Letter */}
-                <div className="text-4xl md:text-5xl font-bold text-pokemon-blue mb-2 font-arabic">
+                <div className="text-3xl md:text-4xl font-bold text-pokemon-blue mb-2 font-arabic">
                   {lesson.letter}
                 </div>
                 
                 {/* Letter Name */}
-                <h3 className="text-sm md:text-lg font-bold text-pokemon-purple mb-2">
+                <h3 className="text-xs md:text-sm font-bold text-pokemon-purple mb-2">
                   {lesson.name}
                 </h3>
                 
@@ -122,19 +120,14 @@ const Index = () => {
                   pokemonName={lesson.pokemonName} 
                   isPreview={true}
                 />
-                
-                {/* Start Button */}
-                <Button className="bg-pokemon-blue hover:bg-blue-600 text-white font-bold py-1 md:py-2 px-2 md:px-4 rounded-2xl mt-2 w-full text-xs md:text-sm">
-                  Start
-                </Button>
               </div>
             </Card>
           ))}
         </div>
 
         {/* Footer */}
-        <div className="text-center mt-8 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl">
-          <p className="text-base md:text-lg text-pokemon-purple">
+        <div className="text-center mt-6 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl">
+          <p className="text-sm md:text-lg text-pokemon-purple">
             🌟 Keep learning and catch all the letters! 🌟
           </p>
         </div>

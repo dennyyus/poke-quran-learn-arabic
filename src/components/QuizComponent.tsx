@@ -27,37 +27,37 @@ const distractorLetters = [
 // Harakat (diacritics)
 const harakat = ['َ', 'ِ', 'ُ']; // fathah, kasrah, dhammah
 
-// Pokemon that start with the same letter as the lesson - phonetically matched
+// Expanded Pokemon for each letter - phonetically matched
 const getPokemonForLetter = (letter: string) => {
   const pokemonByLetter: { [key: string]: string[] } = {
-    'ا': ['alakazam', 'arbok', 'abra', 'aerodactyl'],
-    'ب': ['bulbasaur', 'butterfree', 'blastoise', 'bellsprout'],
-    'ت': ['totodile', 'tauros', 'tentacool', 'tangela'],
-    'ث': ['throh'],
-    'ج': ['jigglypuff', 'jolteon', 'jumpluff'],
-    'ح': ['hitmonlee', 'hitmonchan', 'horsea', 'houndoom'],
-    'خ': ['krabby', 'kadabra', 'kingler'],
-    'د': ['diglett', 'dugtrio', 'ditto', 'dragonite'],
-    'ذ': ['drowzee'],
-    'ر': ['rapidash', 'raichu', 'rhyhorn'],
-    'ز': ['zubat', 'zapdos'],
-    'س': ['squirtle', 'snorlax', 'staryu', 'sandslash'],
-    'ش': ['snorlax', 'shellder', 'slowpoke'],
-    'ص': ['sandslash', 'staryu', 'slowbro'],
-    'ض': ['crobat'],
-    'ط': ['tauros', 'tentacool', 'tangela'],
-    'ظ': ['zapdos'],
-    'ع': ['eevee'],
-    'غ': ['gastly', 'gengar', 'geodude'],
-    'ف': ['fearow'],
-    'ق': ['quagsire'],
-    'ك': ['kadabra', 'krabby', 'kingler'],
-    'ل': ['lapras'],
-    'م': ['machamp', 'magikarp', 'mewtwo', 'moltres'],
-    'ن': ['noctowl'],
-    'ه': ['hitmonlee', 'hitmonchan', 'horsea'],
-    'و': ['wartortle'],
-    'ي': ['yanma']
+    'ا': ['alakazam', 'arbok', 'abra', 'aerodactyl', 'articuno', 'arcanine'],
+    'ب': ['bulbasaur', 'butterfree', 'blastoise', 'bellsprout', 'beedrill', 'bengong'],
+    'ت': ['totodile', 'tauros', 'tentacool', 'tangela', 'typhlosion', 'tyranitar'],
+    'ث': ['tauros', 'tangela', 'tentacool'],
+    'ج': ['jigglypuff', 'jolteon', 'jumpluff', 'jynx'],
+    'ح': ['hitmonlee', 'hitmonchan', 'horsea', 'houndoom', 'houndour', 'hypno'],
+    'خ': ['krabby', 'kadabra', 'kingler', 'kabuto', 'kabutops'],
+    'د': ['diglett', 'dugtrio', 'ditto', 'dragonite', 'drowzee', 'doduo'],
+    'ذ': ['dragonite', 'drowzee', 'dugtrio'],
+    'ر': ['rapidash', 'raichu', 'rhyhorn', 'rhydon', 'raticate'],
+    'ز': ['zubat', 'zapdos', 'zangoo'],
+    'س': ['squirtle', 'snorlax', 'staryu', 'sandslash', 'slowpoke', 'scyther'],
+    'ش': ['snorlax', 'shellder', 'slowpoke', 'staryu', 'sandslash'],
+    'ص': ['sandslash', 'staryu', 'slowbro', 'squirtle', 'seel'],
+    'ض': ['crobat', 'charizard', 'charmander'],
+    'ط': ['tauros', 'tentacool', 'tangela', 'totodile', 'typhlosion'],
+    'ظ': ['zapdos', 'zubat'],
+    'ع': ['eevee', 'electrode', 'electabuzz'],
+    'غ': ['gastly', 'gengar', 'geodude', 'golbat', 'gyarados'],
+    'ف': ['fearow', 'feraligatr', 'forretress'],
+    'ق': ['quagsire', 'quilava'],
+    'ك': ['kadabra', 'krabby', 'kingler', 'kabuto', 'kabutops'],
+    'ل': ['lapras', 'lickitung', 'lugia'],
+    'م': ['machamp', 'magikarp', 'mewtwo', 'moltres', 'mew', 'machoke'],
+    'ن': ['noctowl', 'nidoking', 'nidoqueen', 'ninetales'],
+    'ه': ['hitmonlee', 'hitmonchan', 'horsea', 'houndoom', 'hypno'],
+    'و': ['wartortle', 'weepinbell', 'weezing', 'wigglytuff'],
+    'ي': ['yanma', 'yanmega']
   };
   
   return pokemonByLetter[letter] || ['pikachu'];
@@ -69,6 +69,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [quizComplete, setQuizComplete] = useState(false);
+  const [questionOptions, setQuestionOptions] = useState<string[][]>([]);
 
   // Get Pokemon that start with the same letter as the lesson
   const matchingPokemon = getPokemonForLetter(lesson.letter);
@@ -79,34 +80,43 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
       question: `What is the first letter of this Pokemon?`,
       pokemonName: matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter,
-      options: [
-        lesson.letter,
-        ...distractorLetters.filter(l => l !== lesson.letter).slice(0, 3)
-      ].sort(() => Math.random() - 0.5)
     },
     {
       question: `Which letter does this Pokemon start with?`,
       pokemonName: matchingPokemon[1] || matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter,
-      options: [
-        lesson.letter,
-        ...distractorLetters.filter(l => l !== lesson.letter).slice(4, 7)
-      ].sort(() => Math.random() - 0.5)
     },
     {
       question: `Find the first letter with harakat`,
       pokemonName: matchingPokemon[2] || matchingPokemon[0] || lesson.pokemonName,
       correctAnswer: lesson.letter + harakat[Math.floor(Math.random() * harakat.length)],
-      options: [
-        lesson.letter + harakat[0],
-        lesson.letter + harakat[1],
-        lesson.letter + harakat[2],
-        distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
-      ].sort(() => Math.random() - 0.5)
     }
   ];
 
+  // Generate options once when component mounts
+  useEffect(() => {
+    const options = questions.map((q, index) => {
+      if (index === 2) {
+        // For harakat question
+        return [
+          lesson.letter + harakat[0],
+          lesson.letter + harakat[1],
+          lesson.letter + harakat[2],
+          distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
+        ].sort(() => Math.random() - 0.5);
+      } else {
+        // For regular questions
+        return [
+          lesson.letter,
+          ...distractorLetters.filter(l => l !== lesson.letter).slice(index * 3, (index * 3) + 3)
+        ].sort(() => Math.random() - 0.5);
+      }
+    });
+    setQuestionOptions(options);
+  }, [lesson.letter]);
+
   const currentQ = questions[currentQuestion];
+  const currentOptions = questionOptions[currentQuestion] || [];
 
   const handleAnswerSelect = (answer: string) => {
     setSelectedAnswer(answer);
@@ -134,10 +144,26 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     setSelectedAnswer(null);
     setShowResult(false);
     setQuizComplete(false);
+    // Regenerate options
+    const options = questions.map((q, index) => {
+      if (index === 2) {
+        return [
+          lesson.letter + harakat[0],
+          lesson.letter + harakat[1],
+          lesson.letter + harakat[2],
+          distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
+        ].sort(() => Math.random() - 0.5);
+      } else {
+        return [
+          lesson.letter,
+          ...distractorLetters.filter(l => l !== lesson.letter).slice(index * 3, (index * 3) + 3)
+        ].sort(() => Math.random() - 0.5);
+      }
+    });
+    setQuestionOptions(options);
   };
 
   const handleContinue = () => {
-    // This should trigger the onComplete callback which will handle navigation
     onComplete();
   };
 
@@ -204,6 +230,11 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     );
   }
 
+  // Don't render if options aren't ready
+  if (currentOptions.length === 0) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="min-h-screen p-4">
       <div className="max-w-4xl mx-auto">
@@ -250,7 +281,7 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
 
         {/* Answer Options */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {currentQ.options.map((option, index) => {
+          {currentOptions.map((option, index) => {
             const isSelected = selectedAnswer === option;
             const isCorrect = option === currentQ.correctAnswer || (currentQuestion === 2 && option.includes(lesson.letter));
             

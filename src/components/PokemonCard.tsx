@@ -33,6 +33,21 @@ export const PokemonCard = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
+  const pronouncePokemonName = () => {
+    const utterance = new SpeechSynthesisUtterance(pokemonName);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.8;
+    utterance.pitch = 1.1;
+    speechSynthesis.speak(utterance);
+  };
+
+  const handleCardClick = () => {
+    pronouncePokemonName();
+    if (onClick) {
+      onClick();
+    }
+  };
+
   useEffect(() => {
     const fetchPokemon = async () => {
       try {
@@ -62,16 +77,15 @@ export const PokemonCard = ({
 
   const cardClasses = `
     ${isPreview ? 'p-3 md:p-4' : 'p-4 md:p-6'} 
-    bg-white rounded-2xl shadow-lg border-2 transition-all duration-300 relative
-    ${onClick ? 'cursor-pointer hover:shadow-xl hover:scale-105' : ''}
+    bg-white rounded-2xl shadow-lg border-2 transition-all duration-300 relative cursor-pointer
     ${showResult && isCorrectAnswer ? 'border-green-500 bg-green-50' : ''}
     ${showResult && !isCorrectAnswer ? 'border-red-500 bg-red-50' : ''}
-    ${!showResult ? 'border-pokemon-yellow hover:border-pokemon-blue' : ''}
+    ${!showResult ? 'border-pokemon-yellow hover:border-pokemon-blue hover:shadow-xl hover:scale-105' : ''}
   `;
 
   if (loading) {
     return (
-      <Card className={cardClasses} onClick={onClick}>
+      <Card className={cardClasses} onClick={handleCardClick}>
         <div className="text-center">
           <div className={`${isPreview ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-32 md:h-32'} mx-auto bg-gray-200 rounded-lg animate-pulse mb-4`}></div>
           <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
@@ -82,7 +96,7 @@ export const PokemonCard = ({
 
   if (error || !pokemon) {
     return (
-      <Card className={cardClasses} onClick={onClick}>
+      <Card className={cardClasses} onClick={handleCardClick}>
         <div className="text-center p-4">
           <div className="text-4xl md:text-6xl mb-4">❓</div>
           <p className="text-pokemon-purple text-sm md:text-base">Pokemon not found</p>
@@ -94,7 +108,7 @@ export const PokemonCard = ({
   const imageUrl = pokemon.sprites.other['official-artwork'].front_default;
 
   return (
-    <Card className={cardClasses} onClick={onClick}>
+    <Card className={cardClasses} onClick={handleCardClick}>
       <div className="text-center">
         {/* Result indicator - positioned lower and smaller */}
         {showResult && (

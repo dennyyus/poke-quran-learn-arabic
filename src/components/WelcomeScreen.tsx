@@ -27,7 +27,7 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
     <div className="min-h-screen flex items-center justify-center p-4">
       <Card className="max-w-2xl mx-auto p-6 md:p-8 text-center bg-white bg-opacity-90 rounded-3xl shadow-2xl">
         {/* App Logo/Title */}
-        <div className="mb-6 md:mb-8">
+        <div className="mb-4 md:mb-8">
           <div className="text-6xl md:text-8xl mb-4 animate-bounce-gentle">📖</div>
           <h1 className="text-4xl md:text-6xl font-bold text-pokemon-blue mb-4">
             Pokemon Arabic
@@ -47,8 +47,18 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
           </Button>
         </div>
 
+        {/* Start Button - Moved higher on mobile */}
+        <div className="mb-4 md:mb-8">
+          <Button 
+            onClick={onStart}
+            className="bg-pokemon-green hover:bg-green-600 text-white text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl font-bold shadow-lg animate-pulse hover:animate-none w-full md:w-auto"
+          >
+            🚀 Start Learning! 🚀
+          </Button>
+        </div>
+
         {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-6">
           <div className="bg-pokemon-yellow p-4 rounded-2xl">
             <div className="text-3xl md:text-4xl mb-2">🔤</div>
             <h3 className="font-bold text-white text-sm md:text-base">Letters</h3>
@@ -69,7 +79,7 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
         </div>
 
         {/* Instructions for kids */}
-        <div className="bg-pink-100 p-4 md:p-6 rounded-2xl mb-6 md:mb-8">
+        <div className="bg-pink-100 p-4 md:p-6 rounded-2xl mb-4 md:mb-6">
           <h3 className="text-xl md:text-2xl font-bold text-pokemon-purple mb-4">
             🌟 How to Play 🌟
           </h3>
@@ -86,17 +96,9 @@ export const WelcomeScreen = ({ onStart }: WelcomeScreenProps) => {
             </div>
           </div>
         </div>
-
-        {/* Start Button */}
-        <Button 
-          onClick={onStart}
-          className="bg-pokemon-green hover:bg-green-600 text-white text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl font-bold shadow-lg animate-pulse hover:animate-none w-full md:w-auto"
-        >
-          🚀 Start Learning! 🚀
-        </Button>
         
         {/* Age indicator */}
-        <p className="mt-4 text-pokemon-blue font-semibold text-sm md:text-base">
+        <p className="mt-2 text-pokemon-blue font-semibold text-sm md:text-base">
           👶 Perfect for ages 4+
         </p>
       </Card>
