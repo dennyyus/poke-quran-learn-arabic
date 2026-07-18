@@ -1,8 +1,4 @@
-
-
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { PokemonCard } from './PokemonCard';
 import { QuizComponent } from './QuizComponent';
 import { ArrowLeft, Volume2 } from 'lucide-react';
@@ -36,28 +32,24 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
   };
 
   const playLetterSound = () => {
-    // Cancel any existing speech
     speechSynthesis.cancel();
-    
-    // Create speech synthesis for Arabic letter
+
     const utterance = new SpeechSynthesisUtterance(lesson.sound);
-    utterance.lang = 'ar-SA'; // Arabic language
+    utterance.lang = 'ar-SA';
     utterance.rate = 0.6;
     utterance.pitch = 1.1;
     utterance.volume = 1.0;
-    
-    // Try to find Arabic voice, fallback to default
+
     const voices = speechSynthesis.getVoices();
-    const arabicVoice = voices.find(voice => 
-      voice.lang.includes('ar') || 
+    const arabicVoice = voices.find(voice =>
+      voice.lang.includes('ar') ||
       voice.name.toLowerCase().includes('arabic')
     );
-    
+
     if (arabicVoice) {
       utterance.voice = arabicVoice;
     }
-    
-    // Visual feedback
+
     const button = document.getElementById('letter-sound-btn');
     if (button) {
       button.classList.add('animate-pulse');
@@ -65,21 +57,14 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
         button.classList.remove('animate-pulse');
       }, 1500);
     }
-    
-    // Error handling
+
     utterance.onerror = (event) => {
       console.log('Speech synthesis error:', event);
     };
-    
-    utterance.onend = () => {
-      console.log('Speech synthesis completed');
-    };
-    
-    // Speak the letter
+
     speechSynthesis.speak(utterance);
   };
 
-  // Load voices when component mounts
   useEffect(() => {
     const loadVoices = () => {
       const voices = speechSynthesis.getVoices();
@@ -87,14 +72,10 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
         setVoicesLoaded(true);
       }
     };
-    
-    // Load voices immediately if available
+
     loadVoices();
-    
-    // Listen for voices changed event
     speechSynthesis.addEventListener('voiceschanged', loadVoices);
-    
-    // Cleanup
+
     return () => {
       speechSynthesis.removeEventListener('voiceschanged', loadVoices);
       speechSynthesis.cancel();
@@ -103,8 +84,8 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
 
   if (step === 'quiz') {
     return (
-      <QuizComponent 
-        lesson={lesson} 
+      <QuizComponent
+        lesson={lesson}
         onComplete={handleQuizComplete}
         onBack={() => setStep('practice')}
       />
@@ -113,83 +94,49 @@ export const LessonComponent = ({ lesson, onComplete, onBack }: LessonComponentP
 
   return (
     <div className="min-h-screen p-4">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4 md:mb-6">
-          <Button
+        <div className="flex items-center justify-between mb-6">
+          <button
             onClick={onBack}
-            variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border border-gray-300 shadow-md hover:shadow-lg hover:border-blue-400 transition-all"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            <ArrowLeft className="w-4 h-4" />
             Back
-          </Button>
-          
-          <div className="text-center">
-            <h1 className="text-2xl md:text-4xl font-bold text-pokemon-blue">
-              Practice Time!
-            </h1>
-          </div>
-          
-          <div className="w-16 md:w-24"></div>
+          </button>
+          <h1 className="text-lg font-bold text-foreground">{lesson.name}</h1>
+          <div className="w-12" />
         </div>
 
-        <div className="space-y-6 md:space-y-8">
-          {/* Practice Instructions */}
-          <Card className="bg-white rounded-3xl shadow-lg p-6 md:p-8 text-center border border-gray-200">
-            <h2 className="text-2xl md:text-3xl font-bold text-pokemon-blue mb-4">
-              🎯 Practice with {lesson.name}!
-            </h2>
-            <p className="text-lg md:text-xl text-pokemon-purple mb-6">
-              Practice recognizing the letter {lesson.letter} and {lesson.pokemonName}!
-            </p>
-            
-            {/* Practice Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {/* Letter Practice */}
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-6 md:p-8 rounded-2xl border border-gray-200">
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-blue mb-4">
-                  Trace the Letter
-                </h3>
-                <button
-                  id="letter-sound-btn"
-                  onClick={playLetterSound}
-                  className="arabic-letter text-pokemon-blue bg-white rounded-2xl p-6 md:p-8 border border-gray-200 cursor-pointer hover:scale-105 hover:bg-blue-50 transition-all duration-300 flex items-center justify-center gap-3 mx-auto shadow-md active:scale-95 hover:shadow-lg hover:border-blue-400"
-                  disabled={!voicesLoaded}
-                >
-                  <span className="text-6xl md:text-7xl font-bold">{lesson.letter}</span>
-                  <Volume2 className="w-8 h-8 md:w-10 md:h-10 text-pokemon-blue" />
-                </button>
-                <p className="text-base md:text-lg mt-4 text-pokemon-blue font-medium">
-                  Click to hear the sound!
-                </p>
-              </div>
-
-              {/* Pokemon Practice */}
-              <div className="bg-gradient-to-br from-green-50 to-emerald-100 p-6 md:p-8 rounded-2xl border border-gray-200">
-                <h3 className="text-xl md:text-2xl font-bold text-pokemon-green mb-4">
-                  Remember the Pokemon
-                </h3>
-                <div className="transform hover:scale-105 transition-transform">
-                  <PokemonCard pokemonName={lesson.pokemonName} />
-                </div>
-                <p className="text-base md:text-lg mt-4 text-pokemon-green font-medium">
-                  Say the name out loud!
-                </p>
-              </div>
-            </div>
-          </Card>
-
-          {/* Ready for Quiz - Higher placement */}
-          <div className="text-center">
-            <Button
-              onClick={handleNextStep}
-              className="bg-pokemon-green hover:bg-green-600 text-white font-bold text-xl md:text-2xl py-4 md:py-6 px-8 md:px-12 rounded-2xl shadow-lg hover:shadow-xl transition-all w-full md:w-auto"
-            >
-              I'm Ready for the Quiz! 🏆
-            </Button>
-          </div>
+        <div className="text-center mb-8">
+          <button
+            id="letter-sound-btn"
+            onClick={playLetterSound}
+            disabled={!voicesLoaded}
+            className="dex-circle w-40 h-40 mx-auto flex items-center justify-center gap-2 hover:scale-105 active:scale-95 transition-transform"
+          >
+            <span className="arabic-letter text-foreground relative z-[1]">{lesson.letter}</span>
+          </button>
+          <button
+            onClick={playLetterSound}
+            className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <Volume2 className="w-4 h-4" />
+            Tap the letter to hear it
+          </button>
         </div>
+
+        <div className="flex flex-col items-center mb-10">
+          <p className="text-sm font-semibold text-accent mb-3">Say the Pokémon's name out loud</p>
+          <PokemonCard pokemonName={lesson.pokemonName} />
+        </div>
+
+        <button
+          onClick={handleNextStep}
+          className="w-full bg-primary text-primary-foreground font-bold text-xl py-4 rounded-2xl shadow-[0_6px_0_0_oklch(0.4_0.16_25)] active:shadow-[0_2px_0_0_oklch(0.4_0.16_25)] active:translate-y-1 transition-all"
+        >
+          I'm ready for the quiz
+        </button>
       </div>
     </div>
   );

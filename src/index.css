@@ -6,89 +6,47 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Dark navy world shared with sarah-poke-learning's Pokédex, tinted violet-blue (hue ~290). Values are OKLCH "L C H" triplets. */
+    --background: 0.16 0.035 290;
+    --foreground: 0.96 0.012 290;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0.21 0.04 290;
+    --card-foreground: 0.96 0.012 290;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0.21 0.04 290;
+    --popover-foreground: 0.96 0.012 290;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Committed accent: Pokéball crimson */
+    --primary: 0.55 0.19 25;
+    --primary-foreground: 0.98 0.006 290;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0.26 0.035 290;
+    --secondary-foreground: 0.96 0.012 290;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0.24 0.03 290;
+    --muted-foreground: 0.7 0.02 290;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Second committed accent: Pokéball gold, used for "caught"/success */
+    --accent: 0.82 0.15 85;
+    --accent-foreground: 0.28 0.05 75;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0.32 0.01 290;
+    --destructive-foreground: 0.96 0.012 290;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0.32 0.03 290;
+    --input: 0.32 0.03 290;
+    --ring: 0.55 0.19 25;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0.16 0.035 290;
+    --sidebar-foreground: 0.96 0.012 290;
+    --sidebar-primary: 0.55 0.19 25;
+    --sidebar-primary-foreground: 0.98 0.006 290;
+    --sidebar-accent: 0.26 0.035 290;
+    --sidebar-accent-foreground: 0.96 0.012 290;
+    --sidebar-border: 0.32 0.03 290;
+    --sidebar-ring: 0.55 0.19 25;
   }
 }
 
@@ -98,7 +56,8 @@
   }
 
   body {
-    @apply bg-gradient-to-br from-sky-100 via-purple-50 to-pink-100 text-foreground min-h-screen;
+    @apply bg-background text-foreground min-h-screen;
+    background-image: radial-gradient(circle at 50% 0%, oklch(0.22 0.04 290) 0%, oklch(0.16 0.035 290) 55%);
   }
 }
 
@@ -107,14 +66,22 @@
     font-family: 'Amiri', 'Noto Sans Arabic', serif;
     font-size: 4rem;
     font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
   }
-  
-  .pokemon-card {
-    @apply bg-white rounded-3xl shadow-lg border-4 border-pokemon-yellow p-6 transition-all duration-300 hover:shadow-xl hover:scale-105 cursor-pointer;
+
+  /* Pokédex-style sprite frame, shared visual language with sarah-poke-learning */
+  .dex-circle {
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 50%, oklch(0.28 0.035 290) 0%, oklch(0.17 0.035 290) 100%);
+    border: 2px solid oklch(0.36 0.03 290);
+    position: relative;
   }
-  
-  .lesson-button {
-    @apply bg-gradient-to-r from-pokemon-blue to-pokemon-purple text-white font-bold py-4 px-8 rounded-2xl text-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 active:scale-95;
+  .dex-circle::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1.5px;
+    background: oklch(0.4 0.03 290);
+    transform: translateY(-50%);
   }
 }

@@ -1,13 +1,10 @@
-
-
-import { useState, useEffect } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
 import { LessonComponent } from '@/components/LessonComponent';
 import { PokemonCard } from '@/components/PokemonCard';
 import { WelcomeScreen } from '@/components/WelcomeScreen';
 import { CompletionCelebration } from '@/components/CompletionCelebration';
 import { ArrowLeft } from 'lucide-react';
+import { caughtCount, isCaught } from '@/lib/progress';
 
 // Expanded Arabic alphabet with more Pokemon associations
 const arabicLessons = [
@@ -44,7 +41,7 @@ const arabicLessons = [
 const Index = () => {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'lessons' | 'lesson' | 'celebration'>('welcome');
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const [showCelebration, setShowCelebration] = useState(false);
+  const [, forceRefresh] = useState(0);
 
   const handleStartLearning = () => {
     setCurrentScreen('lessons');
@@ -56,7 +53,12 @@ const Index = () => {
   };
 
   const handleLessonComplete = () => {
-    setCurrentScreen('lessons');
+    forceRefresh(n => n + 1);
+    if (caughtCount() >= arabicLessons.length) {
+      setCurrentScreen('celebration');
+    } else {
+      setCurrentScreen('lessons');
+    }
   };
 
   const handleBackToLessons = () => {
@@ -69,7 +71,7 @@ const Index = () => {
 
   const handleRestart = () => {
     setCurrentLessonIndex(0);
-    setCurrentScreen('welcome');
+    setCurrentScreen('lessons');
   };
 
   if (currentScreen === 'welcome') {
@@ -77,7 +79,7 @@ const Index = () => {
   }
 
   if (currentScreen === 'celebration') {
-    return <CompletionCelebration onRestart={handleRestart} />;
+    return <CompletionCelebration totalLetters={arabicLessons.length} onRestart={handleRestart} />;
   }
 
   if (currentScreen === 'lesson') {
@@ -92,63 +94,52 @@ const Index = () => {
     );
   }
 
+  const caught = caughtCount();
+
   return (
     <div className="min-h-screen p-4">
       <div className="max-w-6xl mx-auto">
-        {/* Header with Back Button */}
-        <div className="flex items-center justify-between mb-4 md:mb-8">
-          <Button
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6">
+          <button
             onClick={handleBackToWelcome}
-            variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl border border-gray-300 shadow-md hover:shadow-lg hover:border-blue-400 transition-all"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            <ArrowLeft className="w-4 h-4" />
             Back
-          </Button>
-          
-          <div className="text-center">
-            <h1 className="text-2xl md:text-4xl font-bold text-pokemon-blue mb-2 md:mb-4">
-              Choose a letter & Pokemon
-            </h1>
+          </button>
+
+          <h1 className="text-2xl font-bold text-foreground">Choose a letter</h1>
+
+          <div className="text-sm font-semibold text-accent tabular-nums">
+            {caught}/{arabicLessons.length} caught
           </div>
-          
-          <div className="w-16 md:w-24"></div>
         </div>
 
         {/* Lesson Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4">
-          {arabicLessons.map((lesson, index) => (
-            <Card
-              key={index}
-              className="bg-white rounded-2xl shadow-md border border-gray-200 p-3 md:p-4 cursor-pointer transition-all duration-300 hover:shadow-lg hover:scale-105 hover:border-blue-400"
-              onClick={() => handleLessonSelect(index)}
-            >
-              <div className="text-center">
-                {/* Arabic Letter */}
-                <div className="text-3xl md:text-4xl font-bold text-pokemon-blue mb-2 font-arabic">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
+          {arabicLessons.map((lesson, index) => {
+            const caughtLetter = isCaught(lesson.letter);
+            return (
+              <button
+                key={index}
+                onClick={() => handleLessonSelect(index)}
+                className={`rounded-2xl p-3 text-center transition-all duration-200 hover:scale-105 active:scale-95 ${
+                  caughtLetter
+                    ? 'bg-card border-2 border-accent shadow-[0_0_14px_-2px_oklch(0.82_0.15_85_/_0.5)]'
+                    : 'bg-card border border-border'
+                }`}
+              >
+                <div className="text-2xl font-bold text-foreground font-arabic mb-1">
                   {lesson.letter}
                 </div>
-                
-                {/* Letter Name */}
-                <h3 className="text-xs md:text-sm font-bold text-pokemon-purple mb-2">
+                <p className="text-[11px] font-semibold text-muted-foreground mb-2">
                   {lesson.name}
-                </h3>
-                
-                {/* Pokemon Preview */}
-                <PokemonCard 
-                  pokemonName={lesson.pokemonName} 
-                  isPreview={true}
-                />
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="text-center mt-6 md:mt-12 p-4 md:p-6 bg-white bg-opacity-70 rounded-3xl border border-gray-200 shadow-sm">
-          <p className="text-sm md:text-lg text-pokemon-purple">
-            🌟 Keep learning and catch all the letters! 🌟
-          </p>
+                </p>
+                <PokemonCard pokemonName={lesson.pokemonName} isPreview dimmed={!caughtLetter} />
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

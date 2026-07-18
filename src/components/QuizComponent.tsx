@@ -1,10 +1,7 @@
-
-
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { PokemonCard } from './PokemonCard';
 import { ArrowLeft } from 'lucide-react';
+import { markCaught } from '@/lib/progress';
 
 interface Lesson {
   letter: string;
@@ -60,61 +57,51 @@ const getPokemonForLetter = (letter: string) => {
     'و': ['wartortle', 'weepinbell', 'weezing', 'wigglytuff'],
     'ي': ['yanma', 'yanmega']
   };
-  
+
   return pokemonByLetter[letter] || ['pikachu'];
 };
 
 // Audio feedback functions
 const playCorrectSound = () => {
-  // Create a cheerful sound using Web Audio API
   const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-  const oscillator = audioContext.createOscillator();
-  const gainNode = audioContext.createGain();
-  
-  oscillator.connect(gainNode);
-  gainNode.connect(audioContext.destination);
-  
-  // Cheerful ascending melody
   const frequencies = [523.25, 659.25, 783.99]; // C5, E5, G5
-  let time = audioContext.currentTime;
-  
+  const time = audioContext.currentTime;
+
   frequencies.forEach((freq, index) => {
     const osc = audioContext.createOscillator();
     const gain = audioContext.createGain();
-    
+
     osc.connect(gain);
     gain.connect(audioContext.destination);
-    
+
     osc.frequency.setValueAtTime(freq, time + index * 0.1);
     osc.type = 'sine';
-    
+
     gain.gain.setValueAtTime(0, time + index * 0.1);
     gain.gain.linearRampToValueAtTime(0.3, time + index * 0.1 + 0.05);
     gain.gain.linearRampToValueAtTime(0, time + index * 0.1 + 0.15);
-    
+
     osc.start(time + index * 0.1);
     osc.stop(time + index * 0.1 + 0.15);
   });
 };
 
-const playIncorrectSound = () => {
-  // Create a gentle "try again" sound
+const playTryAgainSound = () => {
   const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
   const oscillator = audioContext.createOscillator();
   const gainNode = audioContext.createGain();
-  
+
   oscillator.connect(gainNode);
   gainNode.connect(audioContext.destination);
-  
-  // Gentle descending tone
+
   oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
-  oscillator.frequency.linearRampToValueAtTime(330, audioContext.currentTime + 0.3);
+  oscillator.frequency.linearRampToValueAtTime(392, audioContext.currentTime + 0.3);
   oscillator.type = 'sine';
-  
+
   gainNode.gain.setValueAtTime(0, audioContext.currentTime);
   gainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.05);
   gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.3);
-  
+
   oscillator.start(audioContext.currentTime);
   oscillator.stop(audioContext.currentTime + 0.3);
 };
@@ -127,10 +114,8 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
   const [quizComplete, setQuizComplete] = useState(false);
   const [questionOptions, setQuestionOptions] = useState<string[][]>([]);
 
-  // Get Pokemon that start with the same letter as the lesson
   const matchingPokemon = getPokemonForLetter(lesson.letter);
 
-  // Quiz questions with different Pokemon that match the letter phonetically
   const questions = [
     {
       question: `What is the first letter of this Pokemon?`,
@@ -149,11 +134,9 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     }
   ];
 
-  // Generate options once when component mounts
   useEffect(() => {
     const options = questions.map((q, index) => {
       if (index === 2) {
-        // For harakat question
         return [
           lesson.letter + harakat[0],
           lesson.letter + harakat[1],
@@ -161,7 +144,6 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
           distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
         ].sort(() => Math.random() - 0.5);
       } else {
-        // For regular questions
         return [
           lesson.letter,
           ...distractorLetters.filter(l => l !== lesson.letter).slice(index * 3, (index * 3) + 3)
@@ -171,23 +153,29 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     setQuestionOptions(options);
   }, [lesson.letter]);
 
+  useEffect(() => {
+    if (quizComplete) {
+      markCaught(lesson.letter);
+    }
+  }, [quizComplete, lesson.letter]);
+
   const currentQ = questions[currentQuestion];
   const currentOptions = questionOptions[currentQuestion] || [];
+
+  const isAnswerCorrect = (answer: string) =>
+    answer === currentQ.correctAnswer || (currentQuestion === 2 && answer.includes(lesson.letter));
 
   const handleAnswerSelect = (answer: string) => {
     setSelectedAnswer(answer);
     setShowResult(true);
-    
-    const isCorrect = answer === currentQ.correctAnswer || (currentQuestion === 2 && answer.includes(lesson.letter));
-    
-    if (isCorrect) {
+
+    if (isAnswerCorrect(answer)) {
       setScore(score + 1);
       playCorrectSound();
     } else {
-      playIncorrectSound();
+      playTryAgainSound();
     }
 
-    // Auto-advance after showing result
     setTimeout(() => {
       if (currentQuestion < questions.length - 1) {
         setCurrentQuestion(currentQuestion + 1);
@@ -199,199 +187,96 @@ export const QuizComponent = ({ lesson, onComplete, onBack }: QuizComponentProps
     }, 2000);
   };
 
-  const handleQuizRestart = () => {
-    setCurrentQuestion(0);
-    setScore(0);
-    setSelectedAnswer(null);
-    setShowResult(false);
-    setQuizComplete(false);
-    // Regenerate options
-    const options = questions.map((q, index) => {
-      if (index === 2) {
-        return [
-          lesson.letter + harakat[0],
-          lesson.letter + harakat[1],
-          lesson.letter + harakat[2],
-          distractorLetters.filter(l => l !== lesson.letter)[0] + harakat[0]
-        ].sort(() => Math.random() - 0.5);
-      } else {
-        return [
-          lesson.letter,
-          ...distractorLetters.filter(l => l !== lesson.letter).slice(index * 3, (index * 3) + 3)
-        ].sort(() => Math.random() - 0.5);
-      }
-    });
-    setQuestionOptions(options);
-  };
-
   const handleContinue = () => {
     onComplete();
   };
 
   if (quizComplete) {
-    const percentage = (score / questions.length) * 100;
-    const passed = percentage >= 66;
-
     return (
       <div className="min-h-screen p-4 flex items-center justify-center">
-        <Card className="bg-white rounded-3xl shadow-lg max-w-2xl w-full p-6 md:p-8 text-center border border-gray-200">
-          <div className="text-6xl md:text-8xl mb-6">
-            {passed ? '🎉' : '💪'}
-          </div>
-          
-          <h2 className="text-3xl md:text-4xl font-bold text-blue-600 mb-4">
-            {passed ? 'Excellent!' : 'Good try!'}
-          </h2>
-          
-          <div className="text-5xl md:text-6xl font-bold text-green-600 mb-4">
-            {score}/{questions.length}
-          </div>
-          
-          <p className="text-lg md:text-xl text-purple-600 mb-6">
-            {passed 
-              ? 'You mastered the letter!'
-              : 'Keep practicing!'
-            }
-          </p>
+        <div className="max-w-md w-full text-center">
+          <div className="text-7xl mb-4">🎉</div>
+          <h2 className="text-3xl font-bold text-foreground mb-2">You caught it!</h2>
+          <p className="text-muted-foreground mb-6">{score}/{questions.length} on the first try — nice work.</p>
 
-          <div className="bg-gray-50 p-4 md:p-6 rounded-2xl mb-6 border border-gray-200">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-orange-600 mb-2">Letter</h3>
-                <div className="text-6xl md:text-8xl font-bold text-blue-600 font-arabic">
-                  {lesson.letter}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-orange-600 mb-2">Pokemon</h3>
-                <PokemonCard pokemonName={lesson.pokemonName} isPreview={true} />
-              </div>
-            </div>
+          <div className="bg-card border border-border rounded-2xl p-6 mb-6 flex items-center justify-around">
+            <span className="arabic-letter text-foreground text-5xl">{lesson.letter}</span>
+            <PokemonCard pokemonName={lesson.pokemonName} isPreview />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {!passed && (
-              <Button
-                onClick={handleQuizRestart}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all"
-              >
-                Try Again 🔄
-              </Button>
-            )}
-            
-            <Button
-              onClick={handleContinue}
-              className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all"
-            >
-              {passed ? 'Continue' : 'Continue Anyway'} ✨
-            </Button>
-          </div>
-        </Card>
+          <button
+            onClick={handleContinue}
+            className="w-full bg-primary text-primary-foreground font-bold text-xl py-4 rounded-2xl shadow-[0_6px_0_0_oklch(0.4_0.16_25)] active:shadow-[0_2px_0_0_oklch(0.4_0.16_25)] active:translate-y-1 transition-all"
+          >
+            Continue
+          </button>
+        </div>
       </div>
     );
   }
 
-  // Don't render if options aren't ready
   if (currentOptions.length === 0) {
-    return <div>Loading...</div>;
+    return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading...</div>;
   }
 
   return (
     <div className="min-h-screen p-4 relative">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4 md:mb-6">
-          <Button
+        <div className="flex items-center justify-between mb-6">
+          <button
             onClick={onBack}
-            variant="outline"
-            className="flex items-center gap-2 text-base md:text-lg p-3 md:p-4 rounded-2xl shadow-md hover:shadow-lg transition-all"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            <ArrowLeft className="w-4 h-4" />
             Back
-          </Button>
-          
-          <div className="text-center">
-            <h1 className="text-2xl md:text-3xl font-bold text-pokemon-blue">
-              Quiz Time!
-            </h1>
-            <p className="text-base md:text-lg text-pokemon-purple">
-              Question {currentQuestion + 1} of {questions.length}
-            </p>
-          </div>
-          
-          <div className="text-right">
-            <div className="text-xl md:text-2xl font-bold text-pokemon-green">
-              {score}/{questions.length}
-            </div>
+          </button>
+          <p className="text-sm text-muted-foreground">
+            Question {currentQuestion + 1} of {questions.length}
+          </p>
+          <div className="text-sm font-semibold text-accent tabular-nums">
+            {score}/{questions.length}
           </div>
         </div>
 
-        {/* Question with Pokemon */}
-        <Card className="bg-white rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8 border border-gray-200">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-pokemon-blue mb-4 md:mb-6">
-              {currentQ.question}
-            </h2>
-
-            {/* Always show Pokemon */}
-            <div className="mb-6 md:mb-8">
-              <PokemonCard pokemonName={currentQ.pokemonName} />
-            </div>
-          </div>
-        </Card>
+        <div className="text-center mb-8">
+          <h2 className="text-xl font-bold text-foreground mb-6">{currentQ.question}</h2>
+          <PokemonCard pokemonName={currentQ.pokemonName} />
+        </div>
 
         {/* Answer Options */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {currentOptions.map((option, index) => {
             const isSelected = selectedAnswer === option;
-            const isCorrect = option === currentQ.correctAnswer || (currentQuestion === 2 && option.includes(lesson.letter));
-            
+            const isCorrect = isAnswerCorrect(option);
+            const revealCorrect = showResult && isCorrect;
+            const fadedWrong = showResult && !isCorrect && !isSelected;
+
             return (
-              <div key={index} className="relative">
-                <Card
-                  className={`p-4 md:p-6 text-center cursor-pointer transition-all duration-300 relative border border-gray-200 ${
-                    showResult && isSelected
-                      ? isCorrect 
-                        ? 'border-green-500 bg-green-50 shadow-lg' 
-                        : 'border-red-500 bg-red-50 shadow-lg'
-                      : 'hover:border-blue-400 hover:shadow-lg hover:scale-105 bg-white shadow-md'
-                  }`}
-                  onClick={() => !showResult && handleAnswerSelect(option)}
-                >
-                  {showResult && isSelected && (
-                    <div className={`absolute -top-2 -right-2 text-2xl md:text-3xl ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
-                      {isCorrect ? '✅' : '❌'}
-                    </div>
-                  )}
-                  
-                  <div className="arabic-letter text-pokemon-blue text-4xl md:text-5xl">
-                    {option}
-                  </div>
-                </Card>
-              </div>
+              <button
+                key={index}
+                disabled={showResult}
+                onClick={() => handleAnswerSelect(option)}
+                className={`rounded-2xl p-4 text-center transition-all duration-300 border ${
+                  revealCorrect
+                    ? 'border-accent bg-accent/10 shadow-[0_0_14px_-2px_oklch(0.82_0.15_85_/_0.5)]'
+                    : 'border-border bg-card hover:border-primary/60 hover:scale-105'
+                } ${fadedWrong ? 'opacity-40' : ''}`}
+              >
+                <div className="arabic-letter text-foreground text-4xl">{option}</div>
+              </button>
             );
           })}
         </div>
 
-        {/* Shadow overlay when showing result */}
+        {/* Result toast */}
         {showResult && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-40" />
-        )}
-
-        {/* Result Message with white background */}
-        {showResult && (
-          <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-            <div className={`bg-white p-6 md:p-8 rounded-3xl shadow-2xl border animate-celebration ${
-              (selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) 
-                ? 'border-green-500 text-green-600' 
-                : 'border-red-500 text-red-600'
-            }`}>
-              <div className="text-4xl md:text-6xl text-center mb-2">
-                {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? '🎉' : '💪'}
-              </div>
-              <div className="text-2xl md:text-3xl font-bold text-center">
-                {(selectedAnswer === currentQ.correctAnswer || (currentQuestion === 2 && selectedAnswer?.includes(lesson.letter))) ? 'Correct!' : 'Try again!'}
-              </div>
+          <div className="fixed inset-x-0 bottom-6 flex justify-center z-50 pointer-events-none px-4">
+            <div className="bg-card border border-border rounded-2xl shadow-lg px-6 py-3 flex items-center gap-2">
+              <span className="text-2xl">{isAnswerCorrect(selectedAnswer ?? '') ? '🎉' : '💪'}</span>
+              <span className="font-bold text-foreground">
+                {isAnswerCorrect(selectedAnswer ?? '') ? 'Correct!' : "So close — here's the letter!"}
+              </span>
             </div>
           </div>
         )}
